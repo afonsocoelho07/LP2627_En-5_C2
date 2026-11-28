@@ -1,0 +1,847 @@
+{
+  "info": {
+    "_postman_id": "cde16a1d-a959-4960-b7c1-4d2b818a3aaa",
+    "name": "Perdidos e Achados - Grupo 5",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59339556",
+    "_collection_link": "https://go.postman.co/collection/59339556-cde16a1d-a959-4960-b7c1-4d2b818a3aaa?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Objeto",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "01 - Listar todos os objetos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                },
+                "description": "Lista todos os objetos registados no sistema.\r\nResultado esperado: 200 OK."
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Consultar objeto por ID",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "GET http://localhost:8080/api/objetos/35",
+                  "protocol": "GET http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "35"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Registar objeto perdido",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T15:30:00\",\r\n    \"marca\": \"Samsung\",\r\n    \"tipo\": \"Telemóvel\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": 20\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Atualizar objeto",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T16:30:00\",\r\n    \"marca\": \"Apple\",\r\n    \"tipo\": \"Telemóvel\",\r\n    \"cor\": \"Branco\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/41",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "41"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Pesquisar por marca",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/marca/Samsung",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "marca",
+                    "Samsung"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 - Pesquisar por tipo",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/tipo/Telemóvel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "tipo",
+                    "Telemóvel"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07 - Pesquisar por cor",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/cor/Preto",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "cor",
+                    "Preto"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "08 - Pesquisar por estado",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/estado/Perdido",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "estado",
+                    "Perdido"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "09 - Pesquisar por palavra-chave",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/pesquisa?palavra=Sam",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "pesquisa"
+                  ],
+                  "query": [
+                    {
+                      "key": "palavra",
+                      "value": "Sam"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "10 - Registar objeto encontrado",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T16:00:00\",\r\n    \"marca\": \"Lenovo\",\r\n    \"tipo\": \"Computador\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": 22\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/encontrados",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "encontrados"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "11 - Associar objetos",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/36/associacoes/37?funcionarioId=22",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "36",
+                    "associacoes",
+                    "37"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "22"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "12 - Desassociar objetos",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/40/associacoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "40",
+                    "associacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "13 - Arquivar objeto",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/41/arquivo",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "41",
+                    "arquivo"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "14 - Verificar objetos expirados",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/expiracoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "expiracoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "15 - Doar ou eliminar objeto",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/37/destino-final?funcionarioId=22",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "37",
+                    "destino-final"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "22"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "16 - Estatísticas de entregas",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/estatisticas/entregas",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "estatisticas",
+                    "entregas"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.request.method === \"POST\" &&\r\n    (pm.info.requestName.startsWith(\"03\") ||\r\n     pm.info.requestName.startsWith(\"10\"))) {\r\n\r\n    pm.test(\"Estado HTTP 201\", function () {\r\n        pm.response.to.have.status(201);\r\n    });\r\n\r\n} else {\r\n\r\n    pm.test(\"Estado HTTP 200\", function () {\r\n        pm.response.to.have.status(200);\r\n    });\r\n}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "01 - Objeto inexistente",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/999999999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "999999999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Utilizador inexistente",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T15:30:00\",\r\n    \"marca\": \"Samsung\",\r\n    \"tipo\": \"Telemóvel\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": 999999999999999\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Marca vazia",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T15:30:00\",\r\n    \"marca\": \"Samsung\",\r\n    \"tipo\": \"Telemóvel\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Data futura",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T15:30:00\",\r\n    \"marca\": \"Samsung\",\r\n    \"tipo\": \"Telemóvel\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Utilizador não é funcionário",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T16:00:00\",\r\n    \"marca\": \"Lenovo\",\r\n    \"tipo\": \"Computador\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": 20\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/encontrados",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "encontrados"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 - Associação ao próprio objeto",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/36/associacoes/36?funcionarioId=22",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "36",
+                    "associacoes",
+                    "36"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "22"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07 - Palavra-chave vazia",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/pesquisa?palavra=",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "pesquisa"
+                  ],
+                  "query": [
+                    {
+                      "key": "palavra",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "08 - Eliminar objeto concluído",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/31/destino-final?funcionarioId=22",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "31",
+                    "destino-final"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "22"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let nome = pm.info.requestName;\r\nlet codigo;\r\n\r\nif (nome.startsWith(\"01\") || nome.startsWith(\"02\")) {\r\n    codigo = 404;\r\n} else if (nome.startsWith(\"05\")) {\r\n    codigo = 403;\r\n} else if (nome.startsWith(\"08\")) {\r\n    codigo = 409;\r\n} else {\r\n    codigo = 400;\r\n}\r\n\r\npm.test(\"Estado HTTP \" + codigo, function () {\r\n    pm.response.to.have.status(codigo);\r\n});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
