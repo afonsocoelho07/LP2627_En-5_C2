@@ -191,10 +191,30 @@ public class ObjetoService {
     }
     
     @Transactional
-    public Objeto desassociarObjetos(Long id) {
+    public Objeto desassociarObjetos(Long id, Long funcionarioId) {
 
         Objeto perdido = getObjeto(id);
         Objeto achado = perdido.getObjetoAssociado();
+        Utilizador funcionario = utilizadorRepository
+                .findById(funcionarioId)
+                .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Funcionário não encontrado"
+                ));
+        
+        if (!"Funcionario".equalsIgnoreCase(funcionario.getTipoUtilizador())) {
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "O utilizador não é um funcionário"
+            );
+        }
+        
+        if (funcionario.getLocalTrabalho() == null) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Funcionário sem local de trabalho"
+            );
+        }
 
         if (achado == null) {
             throw new ResponseStatusException(
@@ -220,6 +240,16 @@ public class ObjetoService {
                 "Os estados dos objetos não permitem a desassociação"
             );
         }
+        
+        if (perdido.getLocalRecolha() == null ||
+                !funcionario.getLocalTrabalho().getId()
+                    .equals(perdido.getLocalRecolha().getId())) {
+
+                throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "O objeto pertence a outro local"
+                );
+            }
 
         achado.setPrateleira(perdido.getPrateleira());
         achado.setLocalRecolha(perdido.getLocalRecolha());
