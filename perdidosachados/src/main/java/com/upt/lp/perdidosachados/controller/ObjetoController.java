@@ -88,50 +88,50 @@ public class ObjetoController {
     }
 
     @Operation(
-            summary = "Registar um objeto perdido",
-            description = "Regista um objeto perdido associado a um utilizador existente."
-        )
-        @ApiResponses({
-            @ApiResponse(
-                responseCode = "201",
-                description = "Objeto registado com sucesso",
-                headers = @Header(
-                    name = "Location",
-                    description = "URI do objeto criado",
-                    schema = @Schema(type = "string")
-                ),
-                content = @Content(
-                    mediaType = "application/json",
-                    schema = @Schema(implementation = ObjetoDTO.class)
-                )
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "Dados inválidos ou obrigatórios em falta",
-                content = @Content(
-                    mediaType = "application/json",
-                    schema = @Schema(type = "object")
-                )
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "Utilizador não encontrado",
-                content = @Content(
-                    mediaType = "application/json",
-                    schema = @Schema(type = "object")
-                )
-            )
-        })
-    @PostMapping
-    public ResponseEntity<ObjetoDTO> create(@RequestBody ObjetoDTO dto) {
+    	    summary = "Registar um objeto perdido",
+    	    description = "Regista um objeto perdido associado a um utilizador existente, permitindo indicar opcionalmente o local da perda."
+    	)
+    	@ApiResponses({
+    	    @ApiResponse(
+    	        responseCode = "201",
+    	        description = "Objeto registado com sucesso",
+    	        headers = @Header(
+    	            name = "Location",
+    	            description = "URI do objeto criado",
+    	            schema = @Schema(type = "string")
+    	        ),
+    	        content = @Content(
+    	            mediaType = "application/json",
+    	            schema = @Schema(implementation = ObjetoDTO.class)
+    	        )
+    	    ),
+    	    @ApiResponse(
+    	        responseCode = "400",
+    	        description = "Dados inválidos ou obrigatórios em falta",
+    	        content = @Content(
+    	            mediaType = "application/json",
+    	            schema = @Schema(type = "object")
+    	        )
+    	    ),
+    	    @ApiResponse(
+    	        responseCode = "404",
+    	        description = "Utilizador ou local não encontrado",
+    	        content = @Content(
+    	            mediaType = "application/json",
+    	            schema = @Schema(type = "object")
+    	        )
+    	    )
+    	})
+    	@PostMapping
+    	public ResponseEntity<ObjetoDTO> create(@RequestBody ObjetoDTO dto) {
 
-        Objeto objeto = objetoService.createObjeto(dto);
+    	    Objeto objeto = objetoService.createObjeto(dto);
 
-        URI location = URI.create("/api/objetos/" + objeto.getId());
+    	    URI location = URI.create("/api/objetos/" + objeto.getId());
 
-        return ResponseEntity.created(location)
-            .body(ObjetoMapper.toDTO(objeto));
-    }
+    	    return ResponseEntity.created(location)
+    	        .body(ObjetoMapper.toDTO(objeto));
+    	}
 
     @Operation(
             summary = "Atualizar um objeto",
@@ -519,24 +519,27 @@ public class ObjetoController {
     }
 
     @Operation(
-            summary = "Verificar objetos expirados",
-            description = "Identifica os objetos elegíveis que ultrapassaram os 30 dias completos, liberta as prateleiras e atualiza os respetivos estados."
-        )
-        @ApiResponses({
-            @ApiResponse(
-                responseCode = "200",
-                description = "Verificação realizada com sucesso. Devolve o número de objetos expirados nesta operação.",
-                content = @Content(
-                    mediaType = "application/json",
-                    schema = @Schema(type = "integer", format = "int32")
-                )
-            )
-        })
-    @PostMapping("/expiracoes")
-    public int verificarExpirados() {
+    	    summary = "Verificar objetos expirados",
+    	    description = "Identifica objetos em armazém que ultrapassaram os 30 dias completos, liberta as respetivas prateleiras e altera o seu estado para Expirado (No Armazém)."
+    	)
+    	@ApiResponses({
+    	    @ApiResponse(
+    	        responseCode = "200",
+    	        description = "Verificação realizada com sucesso. Devolve o número de objetos expirados.",
+    	        content = @Content(
+    	            mediaType = "application/json",
+    	            schema = @Schema(
+    	                type = "integer",
+    	                format = "int32"
+    	            )
+    	        )
+    	    )
+    	})
+    	@PostMapping("/expiracoes")
+    	public int verificarExpirados() {
 
-        return objetoService.verificarObjetosExpirados();
-    }
+    	    return objetoService.verificarObjetosExpirados();
+    	}
 
     @Operation(
             summary = "Doar ou eliminar um objeto",
@@ -615,4 +618,53 @@ public class ObjetoController {
 
         return objetoService.calcularEstatisticaEntregas();
     }
+    
+    @Operation(
+    	    summary = "Listar objetos disponíveis",
+    	    description = "Devolve os objetos em armazém ou a aguardar armazém."
+    	)
+    	@ApiResponse(
+    	    responseCode = "200",
+    	    description = "Lista de objetos disponíveis obtida com sucesso"
+    	)
+    	@GetMapping("/disponiveis")
+    	public List<ObjetoDTO> getDisponiveis() {
+
+    	    List<Objeto> objetos = objetoService.getObjetosDisponiveis();
+    	    List<ObjetoDTO> lista = new ArrayList<>();
+
+    	    for (Objeto objeto : objetos) {
+    	        lista.add(ObjetoMapper.toDTO(objeto));
+    	    }
+
+    	    return lista;
+    	}
+    
+    @Operation(
+    	    summary = "Listar objetos de um utilizador",
+    	    description = "Devolve os objetos registados como perdidos por determinado utilizador."
+    	)
+    	@ApiResponses({
+    	    @ApiResponse(
+    	        responseCode = "200",
+    	        description = "Objetos encontrados com sucesso"
+    	    ),
+    	    @ApiResponse(
+    	        responseCode = "404",
+    	        description = "Utilizador não encontrado"
+    	    )
+    	})
+    	@GetMapping("/utilizador/{utilizadorId}")
+    	public List<ObjetoDTO> getByUtilizador(
+    	        @PathVariable("utilizadorId") Long utilizadorId) {
+
+    	    List<Objeto> objetos = objetoService.getObjetosByUtilizador(utilizadorId);
+    	    List<ObjetoDTO> lista = new ArrayList<>();
+
+    	    for (Objeto objeto : objetos) {
+    	        lista.add(ObjetoMapper.toDTO(objeto));
+    	    }
+
+    	    return lista;
+    	}
 }

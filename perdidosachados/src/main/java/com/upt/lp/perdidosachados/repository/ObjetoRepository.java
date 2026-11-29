@@ -30,4 +30,8 @@ public interface ObjetoRepository extends JpaRepository<Objeto, Long> {
          + "OR LOWER(o.tipo) LIKE LOWER(CONCAT('%', :palavra, '%'))")
     List<Objeto> pesquisarPalavraChave(@Param("palavra") String palavra);
     long countByEstadoIn(List<String> estados);
+    
+    List<Objeto> findByEstadoIn(List<String> estados);
+    
+    List<Objeto> findByUtilizadorIdAndEstadoIn(Long utilizadorId, List<String> estados);
 }

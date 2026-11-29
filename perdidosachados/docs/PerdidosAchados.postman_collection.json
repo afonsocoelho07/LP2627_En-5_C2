@@ -386,10 +386,20 @@
             },
             {
               "name": "12 - Desassociar objetos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Associacao removida\", function () {\r\n    pm.expect(pm.response.json().objetoAssociadoId)\r\n        .to.equal(null);\r\n});\r\n\r\npm.test(\"Estado original recuperado\", function () {\r\n    pm.expect(pm.response.json().estado)\r\n        .to.equal(\"Perdido\");\r\n});\r\n\r\npm.test(\"Prateleira devolvida\", function () {\r\n    pm.expect(pm.response.json().prateleiraId)\r\n        .to.equal(null);\r\n});"
+                    ]
+                  }
+                }
+              ],
               "protocolProfileBehavior": {
                 "disableCookies": false,
                 "followRedirects": true,
-                "maxResponseSize": 52428800,
                 "protocolVersion": "auto",
                 "strictSSL": false
               },
@@ -397,7 +407,7 @@
                 "method": "DELETE",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/objetos/40/associacoes",
+                  "raw": "http://localhost:8080/api/objetos/48/associacoes",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -406,7 +416,7 @@
                   "path": [
                     "api",
                     "objetos",
-                    "40",
+                    "48",
                     "associacoes"
                   ]
                 }
@@ -444,10 +454,20 @@
             },
             {
               "name": "14 - Verificar objetos expirados",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Número de objetos expirados válido\", function () {\r\n\r\n    let total = pm.response.json();\r\n\r\n    pm.expect(Number.isInteger(total)).to.equal(true);\r\n    pm.expect(total).to.be.at.least(0);\r\n});"
+                    ]
+                  }
+                }
+              ],
               "protocolProfileBehavior": {
                 "disableCookies": false,
                 "followRedirects": true,
-                "maxResponseSize": 52428800,
                 "protocolVersion": "auto",
                 "strictSSL": false
               },
@@ -533,6 +553,151 @@
                 }
               },
               "response": []
+            },
+            {
+              "name": "17 - Listar objetos disponíveis",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Todos os objetos estão disponíveis\", function () {\r\n\r\n    let objetos = pm.response.json();\r\n\r\n    objetos.forEach(function (objeto) {\r\n\r\n        pm.expect(objeto.estado).to.be.oneOf([\r\n            \"Em Armazém\",\r\n            \"Aguardando Armazém\"\r\n        ]);\r\n\r\n    });\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/disponiveis",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "disponiveis"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "18 - Listar objetos de um utilizador",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/utilizador/999999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "utilizador",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "19 - Registar objeto perdido com local",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Local guardado corretamente\", function () {\r\n    pm.expect(pm.response.json().localRecolhaId).to.equal(6);\r\n});\r\n\r\npm.test(\"Estado do objeto correto\", function () {\r\n    pm.expect(pm.response.json().estado).to.equal(\"Perdido\");\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T10:30:00\",\r\n    \"marca\": \"Samsung\",\r\n    \"tipo\": \"Telemóvel\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": 20,\r\n    \"localRecolhaId\": 6\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "20 - Registar objeto perdido sem local",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Objeto sem local definido\", function () {\r\n    pm.expect(pm.response.json().localRecolhaId).to.equal(null);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T11:30:00\",\r\n    \"marca\": \"Apple\",\r\n    \"tipo\": \"Tablet\",\r\n    \"cor\": \"Cinzento\",\r\n    \"utilizadorId\": 20,\r\n    \"localRecolhaId\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
             }
           ],
           "event": [
@@ -541,7 +706,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.request.method === \"POST\" &&\r\n    (pm.info.requestName.startsWith(\"03\") ||\r\n     pm.info.requestName.startsWith(\"10\"))) {\r\n\r\n    pm.test(\"Estado HTTP 201\", function () {\r\n        pm.response.to.have.status(201);\r\n    });\r\n\r\n} else {\r\n\r\n    pm.test(\"Estado HTTP 200\", function () {\r\n        pm.response.to.have.status(200);\r\n    });\r\n}"
+                  "let nome = pm.info.requestName;\r\n\r\nif (nome.startsWith(\"03\") ||\r\n    nome.startsWith(\"10\") ||\r\n    nome.startsWith(\"19\") ||\r\n    nome.startsWith(\"20\")) {\r\n\r\n    pm.test(\"Estado HTTP 201\", function () {\r\n        pm.response.to.have.status(201);\r\n    });\r\n\r\n} else {\r\n\r\n    pm.test(\"Estado HTTP 200\", function () {\r\n        pm.response.to.have.status(200);\r\n    });\r\n}"
                 ]
               }
             }
@@ -827,6 +992,81 @@
                 }
               },
               "response": []
+            },
+            {
+              "name": "09 - Consultar objetos de utilizador inexistente",
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T10:30:00\",\r\n    \"marca\": \"Samsung\",\r\n    \"tipo\": \"Telemóvel\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": 20,\r\n    \"localRecolhaId\": 6\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "10 - Registar objeto com local inexistente",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"dataHoraPerda\": \"2026-11-27T10:30:00\",\r\n    \"marca\": \"Sony\",\r\n    \"tipo\": \"Auscultadores\",\r\n    \"cor\": \"Preto\",\r\n    \"utilizadorId\": 20,\r\n    \"localRecolhaId\": 999999\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos"
+                  ]
+                }
+              },
+              "response": []
             }
           ],
           "event": [
@@ -835,11 +1075,22 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "let nome = pm.info.requestName;\r\nlet codigo;\r\n\r\nif (nome.startsWith(\"01\") || nome.startsWith(\"02\")) {\r\n    codigo = 404;\r\n} else if (nome.startsWith(\"05\")) {\r\n    codigo = 403;\r\n} else if (nome.startsWith(\"08\")) {\r\n    codigo = 409;\r\n} else {\r\n    codigo = 400;\r\n}\r\n\r\npm.test(\"Estado HTTP \" + codigo, function () {\r\n    pm.response.to.have.status(codigo);\r\n});"
+                  "let nome = pm.info.requestName;\r\nlet codigo;\r\n\r\nif (nome.startsWith(\"01\") ||\r\n    nome.startsWith(\"02\") ||\r\n    nome.startsWith(\"09\") ||\r\n    nome.startsWith(\"10\")) {\r\n\r\n    codigo = 404;\r\n\r\n} else if (nome.startsWith(\"05\")) {\r\n\r\n    codigo = 403;\r\n\r\n} else if (nome.startsWith(\"08\")) {\r\n\r\n    codigo = 409;\r\n\r\n} else {\r\n\r\n    codigo = 400;\r\n}\r\n\r\npm.test(\"Estado HTTP \" + codigo, function () {\r\n    pm.response.to.have.status(codigo);\r\n});"
                 ]
               }
             }
           ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let nome = pm.info.requestName;\r\n\r\nif (nome.startsWith(\"03\") ||\r\n    nome.startsWith(\"10\") ||\r\n    nome.startsWith(\"19\") ||\r\n    nome.startsWith(\"20\")) {\r\n\r\n    pm.test(\"Estado HTTP 201\", function () {\r\n        pm.response.to.have.status(201);\r\n    });\r\n\r\n} else {\r\n\r\n    pm.test(\"Estado HTTP 200\", function () {\r\n        pm.response.to.have.status(200);\r\n    });\r\n}"
+            ]
+          }
         }
       ]
     }

@@ -16,19 +16,24 @@ import com.upt.lp.perdidosachados.entity.Prateleira;
 import java.util.List;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import com.upt.lp.perdidosachados.entity.Local;
+import com.upt.lp.perdidosachados.repository.LocalRepository;
 
 @Service
 public class ObjetoService {
 
     private final ObjetoRepository objetoRepository;
     private final UtilizadorRepository utilizadorRepository;
-
+    private final LocalRepository localRepository;
+    
     public ObjetoService(ObjetoRepository objetoRepository,
-                         UtilizadorRepository utilizadorRepository) {
+            UtilizadorRepository utilizadorRepository,
+            LocalRepository localRepository) {
 
-        this.objetoRepository = objetoRepository;
-        this.utilizadorRepository = utilizadorRepository;
-    }
+			this.objetoRepository = objetoRepository;
+			this.utilizadorRepository = utilizadorRepository;
+			this.localRepository = localRepository;
+		}
 
     public List<Objeto> getAllObjetos() {
         return objetoRepository.findAll();
@@ -43,11 +48,13 @@ public class ObjetoService {
     }
 
     public Objeto createObjeto(ObjetoDTO dto) {
-    	validarObjeto(dto);
+
+        validarObjeto(dto);
+
         if (dto.utilizadorId() == null) {
             throw new ResponseStatusException(
                 HttpStatus.BAD_REQUEST,
-                "É necessário indicar um utilizador"
+                "O utilizador é obrigatório"
             );
         }
 
@@ -62,6 +69,18 @@ public class ObjetoService {
 
         objeto.setUtilizador(utilizador);
         objeto.setEstado("Perdido");
+
+        if (dto.localRecolhaId() != null) {
+
+            Local local = localRepository
+                .findById(dto.localRecolhaId())
+                .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Local não encontrado"
+                ));
+
+            objeto.setLocalRecolha(local);
+        }
 
         return objetoRepository.save(objeto);
     }
@@ -313,29 +332,31 @@ public class ObjetoService {
 
         LocalDateTime hoje = LocalDateTime.now();
 
-        int movidos = 0;
+        int total = 0;
 
-        for (Objeto o : objetos) {
+        for (Objeto objeto : objetos) {
 
-            if (o.getPrateleira() != null &&
-                o.getData() != null &&
-                !"Concluído".equals(o.getEstado()) &&
-                !"Arquivado".equals(o.getEstado()) &&
-                !"Arquivado (Correspondido)".equals(o.getEstado()) &&
-                !"Doado/Eliminado".equals(o.getEstado()) &&
-                !"Expirado (No Armazém)".equals(o.getEstado())) {
+            if (objeto.getData() != null &&
+                objeto.getPrateleira() != null &&
+                "Em Armazém".equals(objeto.getEstado())) {
 
-                if (ChronoUnit.DAYS.between(o.getData(), hoje) > 30) {
+                long dias = ChronoUnit.DAYS.between(
+                    objeto.getData(), hoje
+                );
 
-                    o.setPrateleira(null);
-                    o.setEstado("Expirado (No Armazém)");
+                if (dias > 30) {
 
-                    movidos++;
+                    objeto.setPrateleira(null);
+                    objeto.setEstado("Expirado (No Armazém)");
+
+                    objetoRepository.save(objeto);
+
+                    total++;
                 }
             }
         }
 
-        return movidos;
+        return total;
     }
     @Transactional
     public Objeto doarOuEliminarObjeto(Long id, Long funcionarioId) {
@@ -428,5 +449,34 @@ public class ObjetoService {
                 "A data não pode ser superior à atual"
             );
         }
+    }
+    
+    public List<Objeto> getObjetosDisponiveis() {
+
+        return objetoRepository.findByEstadoIn(
+            List.of("Em Armazém", "Aguardando Armazém")
+        );
+    }
+    
+    public List<Objeto> getObjetosByUtilizador(Long utilizadorId) {
+
+        if (!utilizadorRepository.existsById(utilizadorId)) {
+
+            throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Utilizador não encontrado"
+            );
+        }
+
+        return objetoRepository.findByUtilizadorIdAndEstadoIn(
+            utilizadorId,
+            List.of(
+                "Perdido",
+                "Autorizado para Levantamento",
+                "Agendado para Levantamento",
+                "Agendado para levantamento.",
+                "Concluído"
+            )
+        );
     }
 }

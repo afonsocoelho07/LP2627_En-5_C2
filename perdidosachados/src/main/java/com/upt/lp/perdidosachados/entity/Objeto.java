@@ -2,7 +2,7 @@ package com.upt.lp.perdidosachados.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-
+import jakarta.persistence.OneToOne;
 /**
  * classe que representa um objeto no sistema
  */
@@ -41,10 +41,9 @@ public class Objeto {
     @JoinColumn(name = "prateleira_id")
     private Prateleira prateleira;
 
-    /** outro objeto associado a este (CORRIGIDO: Tem de ser Um-para-Um) */
     @OneToOne
     @JoinColumn(name = "associado_id")
-    private Objeto objetoAssociado; 
+    private Objeto objetoAssociado;
 
     /** local onde o objeto foi recolhido */
     @ManyToOne
