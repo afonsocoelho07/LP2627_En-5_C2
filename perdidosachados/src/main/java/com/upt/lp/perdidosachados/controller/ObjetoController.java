@@ -349,7 +349,8 @@ public class ObjetoController {
 
     @Operation(
             summary = "Desassociar objetos",
-            description = "Remove a associação a partir do objeto perdido, repõe os estados e devolve a prateleira e o local de recolha ao objeto encontrado."
+            description = "Funcionário remove a associação a partir do objeto perdido, repõe os estados e devolve a prateleira e o local de recolha ao objeto encontrado."
+            		+ "\nFuncionário tem de pertencer ao local onde o objeto está guardado."
         )
         @ApiResponses({
             @ApiResponse(
@@ -361,8 +362,15 @@ public class ObjetoController {
                 )
             ),
             @ApiResponse(
+            	responseCode = "403",
+            	description = "Utilizador sem permissão: não é funcionário ou o objeto pertence a outro local",
+            	content = @Content(
+            			mediaType = "application/json",
+            			schema = @Schema(type = "object"))
+            	),
+            @ApiResponse(
                 responseCode = "404",
-                description = "Objeto não encontrado",
+                description = "Objeto ou funcionário não encontrado",
                 content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(type = "object")
@@ -370,7 +378,7 @@ public class ObjetoController {
             ),
             @ApiResponse(
                 responseCode = "409",
-                description = "Associação inexistente, não recíproca ou estados incompatíveis",
+                description = "Estado do objeto não permite o arquivo (só processos concluídos) ou funcionário sem local de trabalho",
                 content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(type = "object")
@@ -378,16 +386,18 @@ public class ObjetoController {
             )
         })
     @DeleteMapping("/{id}/associacoes")
-    public ObjetoDTO desassociar(@PathVariable("id") Long id) {
+    public ObjetoDTO desassociar(
+    		@PathVariable("id") Long id,
+    		@RequestParam("funcionarioId") Long funcionarioId) {
 
-        Objeto objeto = objetoService.desassociarObjetos(id);
+        Objeto objeto = objetoService.desassociarObjetos(id, funcionarioId);
 
         return ObjetoMapper.toDTO(objeto);
     }
 
     @Operation(
             summary = "Arquivar um objeto",
-            description = "Altera o estado do objeto para Arquivado, mantendo o seu registo na base de dados."
+            description = "O funcionário arquiva o processo de um objeto cuja devolução foi concluída, alterando o estado para Arquivado e mantendo o registo na base de dados. O funcionário tem de pertencer ao local onde o objeto está guardado."
         )
         @ApiResponses({
             @ApiResponse(
@@ -399,18 +409,33 @@ public class ObjetoController {
                 )
             ),
             @ApiResponse(
+            	responseCode = "403",
+            	description = "Utilizador sem permissão: não é funcionário ou o objeto pertence a outro local",
+            	content = @Content(
+            			mediaType = "application/json",
+            			schema = @Schema(type = "object"))
+            	),
+            @ApiResponse(
                 responseCode = "404",
-                description = "Objeto não encontrado",
+                description = "Objeto ou funcionario não encontrado",
                 content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(type = "object")
                 )
-            )
+            ),
+            @ApiResponse(
+            	responseCode = "409",
+            	description = "Estado do objeto não permite o arquivo (só processos concluídos) ou funcionário sem local de trabalho",
+            	content = @Content(
+            			mediaType = "application/json",
+            			schema = @Schema(type = "object")))
         })
     @PutMapping("/{id}/arquivo")
-    public ObjetoDTO arquivar(@PathVariable("id") Long id) {
+    public ObjetoDTO arquivar(
+    		@PathVariable("id") Long id,
+    		@RequestParam("funcionarioId") Long funcionarioId) {
 
-        Objeto objeto = objetoService.arquivarObjeto(id);
+        Objeto objeto = objetoService.arquivarObjeto(id, funcionarioId);
 
         return ObjetoMapper.toDTO(objeto);
     }
