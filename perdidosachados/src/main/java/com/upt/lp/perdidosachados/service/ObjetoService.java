@@ -266,9 +266,46 @@ public class ObjetoService {
         return perdido;
     }
     
-    public Objeto arquivarObjeto(Long id) {
+    public Objeto arquivarObjeto(Long id, Long funcionarioId) {
 
         Objeto objeto = getObjeto(id);
+        Utilizador funcionario = utilizadorRepository
+                .findById(funcionarioId)
+                .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Funcionário não encontrado"
+                ));
+        
+        if (!"Funcionario".equalsIgnoreCase(funcionario.getTipoUtilizador())) {
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "O utilizador não é um funcionário"
+            );
+        }
+        
+        if (funcionario.getLocalTrabalho() == null) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Funcionário sem local de trabalho"
+            );
+        }
+        
+        if (!"Concluído".equals(objeto.getEstado())) {
+        	throw new ResponseStatusException(
+        			HttpStatus.CONFLICT,
+        			"Só é possível arquivar processos concluídos"
+        		);
+        }
+        
+        if (objeto.getLocalRecolha() == null ||
+                !funcionario.getLocalTrabalho().getId()
+                    .equals(objeto.getLocalRecolha().getId())) {
+
+                throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "O objeto pertence a outro local"
+                );
+            }
 
         objeto.setEstado("Arquivado");
 
