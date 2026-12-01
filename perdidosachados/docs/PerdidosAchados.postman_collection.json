@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "bff84641-24f4-46dd-83f1-182e63ced7d8",
+    "_postman_id": "3c7ef8da-c5c6-467c-a008-d24b534aaa6e",
     "name": "Perdidos e Achados - Grupo 5",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "59340052",
-    "_collection_link": "https://go.postman.co/collection/59340052-bff84641-24f4-46dd-83f1-182e63ced7d8?source=collection_link"
+    "_exporter_id": "59339669",
+    "_collection_link": "https://go.postman.co/collection/59339669-3c7ef8da-c5c6-467c-a008-d24b534aaa6e?source=collection_link"
   },
   "item": [
     {
@@ -1091,6 +1091,226 @@
               "let nome = pm.info.requestName;\r\n\r\nif (nome.startsWith(\"03\") ||\r\n    nome.startsWith(\"10\") ||\r\n    nome.startsWith(\"19\") ||\r\n    nome.startsWith(\"20\")) {\r\n\r\n    pm.test(\"Estado HTTP 201\", function () {\r\n        pm.response.to.have.status(201);\r\n    });\r\n\r\n} else {\r\n\r\n    pm.test(\"Estado HTTP 200\", function () {\r\n        pm.response.to.have.status(200);\r\n    });\r\n}"
             ]
           }
+        }
+      ]
+    },
+    {
+      "name": "Reclamaçao",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "01 - Listar todas as reclamações",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Consultar reclamação por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/13",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "13"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Registar reclamação",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"detalhes\": \"Objeto entregue com risco na lateral\",\r\n  \"estado\": \"PENDENTE\",\r\n  \"objetoId\": null,\r\n  \"utilizadorId\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Atualizar reclamação",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"detalhes\": \"Detalhes atualizados após análise\",\r\n  \"estado\": \"RESOLVIDA\",\r\n  \"motivoRejeicao\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/17",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "17"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Eliminar reclamação",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/18",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "18"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "01 - Reclamação inexistente (GET)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/999999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Objeto inexistente ao criar reclamação (POST)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"detalhes\": \"Teste com objeto inexistente\",\r\n  \"estado\": \"PENDENTE\",\r\n  \"objetoId\": 999999,\r\n  \"utilizadorId\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Eliminar reclamação inexistente (DELETE)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/999999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
         }
       ]
     },

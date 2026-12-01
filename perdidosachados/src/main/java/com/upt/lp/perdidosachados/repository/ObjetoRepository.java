@@ -24,6 +24,8 @@ public interface ObjetoRepository extends JpaRepository<Objeto, Long> {
          + "'Arquivado (Correspondido)', 'Arquivado', "
          + "'Doado/Eliminado', 'Expirado (No Armazém)')")
     long contarObjetosPrateleira(@Param("idPrat") Long idPrat);
+    
+    boolean existsByPrateleiraId(Long prateleiraId);
 
     @Query("SELECT o FROM Objeto o "
          + "WHERE LOWER(o.marca) LIKE LOWER(CONCAT('%', :palavra, '%')) "
