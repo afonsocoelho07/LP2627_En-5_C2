@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
+import com.upt.lp.perdidosachados.repository.ObjetoRepository;
 import com.upt.lp.perdidosachados.dto.PrateleiraDTO;
 import com.upt.lp.perdidosachados.entity.Armazem;
 import com.upt.lp.perdidosachados.entity.Prateleira;
@@ -21,14 +21,18 @@ public class PrateleiraService {
 	
 	private final ArmazemRepository armazemRepository;
 	private final PrateleiraRepository prateleiraRepository;
-	private final UtilizadorRepository utilizadorRepository;
+	private final UtilizadorRepository utilizadorRepository;	 	
 	
+    private final ObjetoRepository objetoRepository;
+    
 	public PrateleiraService(ArmazemRepository armazemRepository,
 			PrateleiraRepository prateleiraRepository,
-			UtilizadorRepository utilizadoRepository) {
+			UtilizadorRepository utilizadoRepository, ObjetoRepository objetoRepository) {
 		this.armazemRepository = armazemRepository;
 		this.prateleiraRepository = prateleiraRepository;
 		this.utilizadorRepository = utilizadoRepository;
+		
+        this.objetoRepository = objetoRepository;
 	}
 
 	public Prateleira criarPrateleira(PrateleiraDTO dto) {
@@ -131,4 +135,19 @@ public class PrateleiraService {
 		
 		prateleiraRepository.delete(p);
 	}
+	public void eliminarPrateleira(Long id) {
+        
+        Prateleira prateleira = prateleiraRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Prateleira não encontrada com o ID: " + id));
+
+        
+        if (objetoRepository.existsByPrateleiraId(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Não é possível eliminar a prateleira porque ainda contém objetos armazenados.");
+        }
+
+        
+        prateleiraRepository.delete(prateleira);
+    }
 }

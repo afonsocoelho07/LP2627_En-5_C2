@@ -170,4 +170,9 @@ public class PrateleiraController {
 		
 		return ResponseEntity.noContent().build();
 	}
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> eliminarPrateleira(@PathVariable Long id) {
+	    prateleiraService.eliminarPrateleira(id);
+	    return ResponseEntity.noContent().build(); // 204 No Content
+	}
 }
