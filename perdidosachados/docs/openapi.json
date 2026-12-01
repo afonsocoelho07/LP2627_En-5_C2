@@ -1,1 +1,1277 @@
-{"openapi":"3.1.0","info":{"title":"OpenAPI definition","version":"v0"},"servers":[{"url":"http://localhost:8080","description":"Generated server url"}],"paths":{"/api/objetos/{id}":{"get":{"tags":["objeto-controller"],"summary":"Consultar um objeto pelo ID","description":"Devolve os dados de um objeto através do seu identificador.","operationId":"getById","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"responses":{"200":{"description":"Objeto encontrado","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"404":{"description":"Objeto não encontrado","content":{"application/json":{"schema":{"type":"object"}}}}}},"put":{"tags":["objeto-controller"],"summary":"Atualizar um objeto","description":"Atualiza a data, marca, tipo e cor de um objeto existente.","operationId":"update","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}},"required":true},"responses":{"200":{"description":"Objeto atualizado com sucesso","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"400":{"description":"Dados inválidos ou obrigatórios em falta","content":{"application/json":{"schema":{"type":"object"}}}},"404":{"description":"Objeto não encontrado","content":{"application/json":{"schema":{"type":"object"}}}}}}},"/api/objetos/{id}/destino-final":{"put":{"tags":["objeto-controller"],"summary":"Doar ou eliminar um objeto","description":"Altera o estado de um objeto em armazém ou expirado para Doado/Eliminado, mantendo o seu histórico.","operationId":"doarOuEliminar","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}},{"name":"funcionarioId","in":"query","required":true,"schema":{"type":"integer","format":"int64"}}],"responses":{"200":{"description":"Objeto doado ou eliminado com sucesso","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"400":{"description":"Identificador do funcionário em falta ou parâmetros inválidos","content":{"application/json":{"schema":{"type":"object"}}}},"403":{"description":"O utilizador não é um funcionário","content":{"application/json":{"schema":{"type":"object"}}}},"404":{"description":"Objeto ou funcionário não encontrado","content":{"application/json":{"schema":{"type":"object"}}}},"409":{"description":"O estado do objeto não permite a doação ou eliminação","content":{"application/json":{"schema":{"type":"object"}}}}}}},"/api/objetos/{id}/arquivo":{"put":{"tags":["objeto-controller"],"summary":"Arquivar um objeto","description":"Altera o estado do objeto para Arquivado, mantendo o seu registo na base de dados.","operationId":"arquivar","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"responses":{"200":{"description":"Objeto arquivado com sucesso","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"404":{"description":"Objeto não encontrado","content":{"application/json":{"schema":{"type":"object"}}}}}}},"/api/objetos":{"get":{"tags":["objeto-controller"],"summary":"Listar todos os objetos","description":"Devolve todos os objetos registados no sistema.","operationId":"getAll","responses":{"200":{"description":"Lista de objetos obtida com sucesso","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}}}},"post":{"tags":["objeto-controller"],"summary":"Registar um objeto perdido","description":"Regista um objeto perdido associado a um utilizador existente, permitindo indicar opcionalmente o local da perda.","operationId":"create","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}},"required":true},"responses":{"201":{"description":"Objeto registado com sucesso","headers":{"Location":{"description":"URI do objeto criado","style":"simple","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"400":{"description":"Dados inválidos ou obrigatórios em falta","content":{"application/json":{"schema":{"type":"object"}}}},"404":{"description":"Utilizador ou local não encontrado","content":{"application/json":{"schema":{"type":"object"}}}}}}},"/api/objetos/{id1}/associacoes/{id2}":{"post":{"tags":["objeto-controller"],"summary":"Associar dois objetos","description":"Associa um objeto perdido a um objeto encontrado, transfere a localização e a prateleira e atualiza os estados dos objetos.","operationId":"associar","parameters":[{"name":"id1","in":"path","required":true,"schema":{"type":"integer","format":"int64"}},{"name":"id2","in":"path","required":true,"schema":{"type":"integer","format":"int64"}},{"name":"funcionarioId","in":"query","required":true,"schema":{"type":"integer","format":"int64"}}],"responses":{"200":{"description":"Objetos associados com sucesso","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"400":{"description":"Associação ao próprio objeto ou parâmetros inválidos","content":{"application/json":{"schema":{"type":"object"}}}},"403":{"description":"Funcionário sem permissão para realizar a associação","content":{"application/json":{"schema":{"type":"object"}}}},"404":{"description":"Objeto ou funcionário não encontrado","content":{"application/json":{"schema":{"type":"object"}}}},"409":{"description":"Objetos já associados, estados incompatíveis ou funcionário sem local de trabalho","content":{"application/json":{"schema":{"type":"object"}}}}}}},"/api/objetos/expiracoes":{"post":{"tags":["objeto-controller"],"summary":"Verificar objetos expirados","description":"Identifica objetos em armazém que ultrapassaram os 30 dias completos, liberta as respetivas prateleiras e altera o seu estado para Expirado (No Armazém).","operationId":"verificarExpirados","responses":{"200":{"description":"Verificação realizada com sucesso. Devolve o número de objetos expirados.","content":{"application/json":{"schema":{"type":"integer","format":"int32"}}}}}}},"/api/objetos/encontrados":{"post":{"tags":["objeto-controller"],"summary":"Registar um objeto encontrado","description":"Regista um objeto encontrado por um funcionário e atribui automaticamente uma prateleira disponível no seu local de trabalho.","operationId":"registarEncontrado","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}},"required":true},"responses":{"201":{"description":"Objeto encontrado registado com sucesso","headers":{"Location":{"description":"URI do objeto criado","style":"simple","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"400":{"description":"Dados inválidos ou obrigatórios em falta","content":{"application/json":{"schema":{"type":"object"}}}},"403":{"description":"O utilizador não é um funcionário","content":{"application/json":{"schema":{"type":"object"}}}},"404":{"description":"Funcionário não encontrado","content":{"application/json":{"schema":{"type":"object"}}}},"409":{"description":"Armazém cheio ou funcionário sem local de trabalho","content":{"application/json":{"schema":{"type":"object"}}}}}}},"/api/objetos/utilizador/{utilizadorId}":{"get":{"tags":["objeto-controller"],"summary":"Listar objetos de um utilizador","description":"Devolve os objetos registados como perdidos por determinado utilizador.","operationId":"getByUtilizador","parameters":[{"name":"utilizadorId","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"responses":{"200":{"description":"Objetos encontrados com sucesso","content":{"*/*":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}},"404":{"description":"Utilizador não encontrado","content":{"*/*":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}}}}},"/api/objetos/tipo/{tipo}":{"get":{"tags":["objeto-controller"],"summary":"Pesquisar objetos por tipo","description":"Devolve os objetos do tipo indicado.","operationId":"getByTipo","parameters":[{"name":"tipo","in":"path","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"Pesquisa realizada com sucesso","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}}}}},"/api/objetos/pesquisa":{"get":{"tags":["objeto-controller"],"summary":"Pesquisar objetos por palavra-chave","description":"Pesquisa objetos cuja marca ou tipo contém a palavra indicada.","operationId":"pesquisarPalavraChave","parameters":[{"name":"palavra","in":"query","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"Pesquisa realizada com sucesso","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}},"400":{"description":"Palavra-chave vazia ou não indicada","content":{"application/json":{"schema":{"type":"object"}}}}}}},"/api/objetos/marca/{marca}":{"get":{"tags":["objeto-controller"],"summary":"Pesquisar objetos por marca","description":"Devolve os objetos com a marca indicada, ignorando maiúsculas e minúsculas.","operationId":"getByMarca","parameters":[{"name":"marca","in":"path","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"Pesquisa realizada com sucesso","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}}}}},"/api/objetos/estatisticas/entregas":{"get":{"tags":["objeto-controller"],"summary":"Calcular estatísticas de entregas","description":"Calcula a percentagem de objetos devolvidos ou arquivados relativamente ao total de objetos registados.","operationId":"calcularEstatisticaEntregas","responses":{"200":{"description":"Percentagem calculada com sucesso","content":{"application/json":{"schema":{"type":"number","format":"double"}}}}}}},"/api/objetos/estado/{estado}":{"get":{"tags":["objeto-controller"],"summary":"Pesquisar objetos por estado","description":"Devolve todos os objetos que se encontram no estado indicado.","operationId":"getByEstado","parameters":[{"name":"estado","in":"path","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"Pesquisa realizada com sucesso","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}}}}},"/api/objetos/disponiveis":{"get":{"tags":["objeto-controller"],"summary":"Listar objetos disponíveis","description":"Devolve os objetos em armazém ou a aguardar armazém.","operationId":"getDisponiveis","responses":{"200":{"description":"Lista de objetos disponíveis obtida com sucesso","content":{"*/*":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}}}}},"/api/objetos/cor/{cor}":{"get":{"tags":["objeto-controller"],"summary":"Pesquisar objetos por cor","description":"Devolve os objetos com a cor indicada.","operationId":"getByCor","parameters":[{"name":"cor","in":"path","required":true,"schema":{"type":"string"}}],"responses":{"200":{"description":"Pesquisa realizada com sucesso","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ObjetoDTO"}}}}}}}},"/api/objetos/{id}/associacoes":{"delete":{"tags":["objeto-controller"],"summary":"Desassociar objetos","description":"Remove a associação a partir do objeto perdido, repõe os estados e devolve a prateleira e o local de recolha ao objeto encontrado.","operationId":"desassociar","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"integer","format":"int64"}}],"responses":{"200":{"description":"Objetos desassociados com sucesso","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ObjetoDTO"}}}},"404":{"description":"Objeto não encontrado","content":{"application/json":{"schema":{"type":"object"}}}},"409":{"description":"Associação inexistente, não recíproca ou estados incompatíveis","content":{"application/json":{"schema":{"type":"object"}}}}}}}},"components":{"schemas":{"ObjetoDTO":{"type":"object","properties":{"id":{"type":"integer","format":"int64"},"dataHoraPerda":{"type":"string","format":"date-time"},"marca":{"type":"string"},"tipo":{"type":"string"},"cor":{"type":"string"},"estado":{"type":"string"},"utilizadorId":{"type":"integer","format":"int64"},"prateleiraId":{"type":"integer","format":"int64"},"objetoAssociadoId":{"type":"integer","format":"int64"},"localRecolhaId":{"type":"integer","format":"int64"}}}}}}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/api/locais": {
+      "get": {
+        "summary": "Listar locais",
+        "responses": {
+          "200": {
+            "description": "Lista de locais",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LocalResumo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Criar local",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarLocalPedido"
+              },
+              "example": {
+                "nomeEdificio": "Edifício de teste",
+                "descricaoLocal": "Balcão de levantamento",
+                "horaInicio": "09:00",
+                "horaFim": "18:00"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Local criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalResumo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo do pedido ausente ou JSON inválido"
+          }
+        }
+      }
+    },
+    "/api/objetos/{id}": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Consultar um objeto pelo ID",
+        "description": "Devolve os dados de um objeto através do seu identificador.",
+        "operationId": "getById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objeto encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Objeto não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Atualizar um objeto",
+        "description": "Atualiza a data, marca, tipo e cor de um objeto existente.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjetoDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Objeto atualizado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos ou obrigatórios em falta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Objeto não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/{id}/destino-final": {
+      "put": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Doar ou eliminar um objeto",
+        "description": "Altera o estado de um objeto em armazém ou expirado para Doado/Eliminado, mantendo o seu histórico.",
+        "operationId": "doarOuEliminar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "funcionarioId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objeto doado ou eliminado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Identificador do funcionário em falta ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "O utilizador não é um funcionário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Objeto ou funcionário não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "O estado do objeto não permite a doação ou eliminação",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/{id}/arquivo": {
+      "put": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Arquivar um objeto",
+        "description": "Altera o estado do objeto para Arquivado, mantendo o seu registo na base de dados.",
+        "operationId": "arquivar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objeto arquivado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Objeto não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Listar todos os objetos",
+        "description": "Devolve todos os objetos registados no sistema.",
+        "operationId": "getAll",
+        "responses": {
+          "200": {
+            "description": "Lista de objetos obtida com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Registar um objeto perdido",
+        "description": "Regista um objeto perdido associado a um utilizador existente, permitindo indicar opcionalmente o local da perda.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjetoDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Objeto registado com sucesso",
+            "headers": {
+              "Location": {
+                "description": "URI do objeto criado",
+                "style": "simple",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos ou obrigatórios em falta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Utilizador ou local não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/{id1}/associacoes/{id2}": {
+      "post": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Associar dois objetos",
+        "description": "Associa um objeto perdido a um objeto encontrado, transfere a localização e a prateleira e atualiza os estados dos objetos.",
+        "operationId": "associar",
+        "parameters": [
+          {
+            "name": "id1",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "id2",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "funcionarioId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objetos associados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Associação ao próprio objeto ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Funcionário sem permissão para realizar a associação",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Objeto ou funcionário não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Objetos já associados, estados incompatíveis ou funcionário sem local de trabalho",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/expiracoes": {
+      "post": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Verificar objetos expirados",
+        "description": "Identifica objetos em armazém que ultrapassaram os 30 dias completos, liberta as respetivas prateleiras e altera o seu estado para Expirado (No Armazém).",
+        "operationId": "verificarExpirados",
+        "responses": {
+          "200": {
+            "description": "Verificação realizada com sucesso. Devolve o número de objetos expirados.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/encontrados": {
+      "post": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Registar um objeto encontrado",
+        "description": "Regista um objeto encontrado por um funcionário e atribui automaticamente uma prateleira disponível no seu local de trabalho.",
+        "operationId": "registarEncontrado",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjetoDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Objeto encontrado registado com sucesso",
+            "headers": {
+              "Location": {
+                "description": "URI do objeto criado",
+                "style": "simple",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos ou obrigatórios em falta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "O utilizador não é um funcionário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Funcionário não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Armazém cheio ou funcionário sem local de trabalho",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/utilizador/{utilizadorId}": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Listar objetos de um utilizador",
+        "description": "Devolve os objetos registados como perdidos por determinado utilizador.",
+        "operationId": "getByUtilizador",
+        "parameters": [
+          {
+            "name": "utilizadorId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objetos encontrados com sucesso",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Utilizador não encontrado",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/tipo/{tipo}": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Pesquisar objetos por tipo",
+        "description": "Devolve os objetos do tipo indicado.",
+        "operationId": "getByTipo",
+        "parameters": [
+          {
+            "name": "tipo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesquisa realizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/pesquisa": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Pesquisar objetos por palavra-chave",
+        "description": "Pesquisa objetos cuja marca ou tipo contém a palavra indicada.",
+        "operationId": "pesquisarPalavraChave",
+        "parameters": [
+          {
+            "name": "palavra",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesquisa realizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Palavra-chave vazia ou não indicada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/marca/{marca}": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Pesquisar objetos por marca",
+        "description": "Devolve os objetos com a marca indicada, ignorando maiúsculas e minúsculas.",
+        "operationId": "getByMarca",
+        "parameters": [
+          {
+            "name": "marca",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesquisa realizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/estatisticas/entregas": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Calcular estatísticas de entregas",
+        "description": "Calcula a percentagem de objetos devolvidos ou arquivados relativamente ao total de objetos registados.",
+        "operationId": "calcularEstatisticaEntregas",
+        "responses": {
+          "200": {
+            "description": "Percentagem calculada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/estado/{estado}": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Pesquisar objetos por estado",
+        "description": "Devolve todos os objetos que se encontram no estado indicado.",
+        "operationId": "getByEstado",
+        "parameters": [
+          {
+            "name": "estado",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesquisa realizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/disponiveis": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Listar objetos disponíveis",
+        "description": "Devolve os objetos em armazém ou a aguardar armazém.",
+        "operationId": "getDisponiveis",
+        "responses": {
+          "200": {
+            "description": "Lista de objetos disponíveis obtida com sucesso",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/cor/{cor}": {
+      "get": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Pesquisar objetos por cor",
+        "description": "Devolve os objetos com a cor indicada.",
+        "operationId": "getByCor",
+        "parameters": [
+          {
+            "name": "cor",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pesquisa realizada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjetoDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/objetos/{id}/associacoes": {
+      "delete": {
+        "tags": [
+          "objeto-controller"
+        ],
+        "summary": "Desassociar objetos",
+        "description": "Remove a associação a partir do objeto perdido, repõe os estados e devolve a prateleira e o local de recolha ao objeto encontrado.",
+        "operationId": "desassociar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Objetos desassociados com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjetoDTO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Objeto não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Associação inexistente, não recíproca ou estados incompatíveis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locais/{id}/cacifos-disponiveis": {
+      "get": {
+        "summary": "Listar cacifos disponíveis por local",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de cacifos livres",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "codigoCacifo": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locais/{localId}/cacifos/{cacifoId}/reserva": {
+      "post": {
+        "summary": "Reservar o cacifo escolhido",
+        "parameters": [
+          {
+            "name": "localId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "cacifoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "reclamacaoId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "utilizadorId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Reserva confirmada"
+          },
+          "400": {
+            "description": "Parâmetro obrigatório ausente ou inválido"
+          },
+          "403": {
+            "description": "Reclamação de outro utilizador"
+          },
+          "404": {
+            "description": "Reclamação ou cacifo não encontrado no local"
+          },
+          "409": {
+            "description": "Reclamação incompatível com a reserva ou cacifo indisponível"
+          }
+        }
+      }
+    },
+    "/api/locais/cacifos/{cacifoId}/deposito": {
+      "post": {
+        "summary": "Confirmar depósito e emitir código",
+        "description": "Guarda o prazo e o código de levantamento. Após a confirmação da transação, tenta enviar o código ao utente por e-mail.",
+        "parameters": [
+          {
+            "name": "cacifoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "funcionarioId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Depósito confirmado"
+          },
+          "400": {
+            "description": "Parâmetro obrigatório ausente ou inválido"
+          },
+          "403": {
+            "description": "Utilizador sem perfil de funcionário ou de outro local"
+          },
+          "404": {
+            "description": "Funcionário ou cacifo não encontrado"
+          },
+          "409": {
+            "description": "Local de trabalho, reserva ou e-mail em falta para confirmar o depósito"
+          },
+          "503": {
+            "description": "Esgotadas as tentativas de gerar um código de levantamento único"
+          }
+        }
+      }
+    },
+    "/api/locais/cacifos/{cacifoId}/abertura": {
+      "post": {
+        "summary": "Abrir cacifo com código de levantamento",
+        "parameters": [
+          {
+            "name": "cacifoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "codigo"
+                ],
+                "properties": {
+                  "codigo": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Abertura autorizada"
+          },
+          "400": {
+            "description": "Corpo ou código ausente ou inválido"
+          },
+          "403": {
+            "description": "Abertura recusada, por exemplo por código incorreto ou prazo expirado"
+          },
+          "404": {
+            "description": "Cacifo não encontrado"
+          }
+        }
+      }
+    },
+    "/api/agendamentos/com-cacifo": {
+      "post": {
+        "description": "Reserva o cacifo para a reclamação e grava o agendamento na mesma transação.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "localId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "reclamacaoId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "dataHora": {
+                    "type": "string",
+                    "example": "2026-12-10T10:00:00",
+                    "description": "Data e hora locais futuras em formato ISO, sem fuso horário"
+                  },
+                  "cacifoId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "utilizadorId": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "required": [
+                  "localId",
+                  "cacifoId",
+                  "reclamacaoId",
+                  "utilizadorId",
+                  "dataHora"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Agendamento criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Data ou corpo do pedido inválidos"
+          },
+          "403": {
+            "description": "A reclamação não pertence ao utilizador"
+          },
+          "404": {
+            "description": "Reclamação ou cacifo não encontrado no local"
+          },
+          "409": {
+            "description": "Reclamação incompatível com a reserva ou cacifo indisponível"
+          }
+        },
+        "summary": "Confirmar agendamento com cacifo"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CriarLocalPedido": {
+        "type": "object",
+        "properties": {
+          "nomeEdificio": {
+            "type": "string"
+          },
+          "descricaoLocal": {
+            "type": "string"
+          },
+          "horaInicio": {
+            "type": "string"
+          },
+          "horaFim": {
+            "type": "string"
+          }
+        }
+      },
+      "LocalResumo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nomeEdificio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "descricaoLocal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "horaInicio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "horaFim": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ObjetoDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dataHoraPerda": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "marca": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "cor": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "utilizadorId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "prateleiraId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "objetoAssociadoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "localRecolhaId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      }
+    }
+  }
+}
