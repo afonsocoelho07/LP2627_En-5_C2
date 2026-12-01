@@ -407,7 +407,7 @@
                 "method": "DELETE",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/objetos/48/associacoes",
+                  "raw": "http://localhost:8080/api/objetos/48/associacoes?funcionarioId=22",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -418,6 +418,12 @@
                     "objetos",
                     "48",
                     "associacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "22"
+                    }
                   ]
                 }
               },
@@ -436,7 +442,7 @@
                 "method": "PUT",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/objetos/41/arquivo",
+                  "raw": "http://localhost:8080/api/objetos/41/arquivo?funcionarioId=22",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -447,6 +453,12 @@
                     "objetos",
                     "41",
                     "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "22"
+                    }
                   ]
                 }
               },
@@ -1688,6 +1700,1854 @@
                     "api",
                     "agendamentos",
                     "com-cacifo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tiago - US10 Rejeitar correspondência",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "S1 - Associar objetos (preparação)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/associacoes/2?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "associacoes",
+                    "2"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S2 - Rejeitar correspondencia com sucesso",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/associacoes?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "associacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "E1 - Objeto inexistente",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/9999/associacoes?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "9999",
+                    "associacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2 - Funcionario inexistente",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/associacoes?funcionarioId=9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "associacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "9999"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E3 - Utilizador não é funcionario",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/associacoes?funcionarioId=3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "associacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E4 - Objeto sem associação",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/associacoes?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "associacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E5 - Funcionario de outro local",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/associacoes?funcionarioId=2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "associacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tiago - US16 Arquivar processo",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "S1 - Objeto arquivado",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/arquivo?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "H-S1 - Consultar Histórico (Admin)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/arquivo?utilizadorId=4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "utilizadorId",
+                      "value": "4"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "E1 - Objeto nao concluido",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/arquivo?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2 - Objeto inexistente",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/9999/arquivo?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "9999",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E3 - Funcionario inexistente",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/arquivo?funcionarioId=9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "9999"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E4 - Utilizador não é funcionario",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/arquivo?funcionarioId=3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E5 - Funcionario de outro local",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/arquivo?funcionarioId=2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E6 - Objeto ja arquivado",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/objetos/1/arquivo?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "objetos",
+                    "1",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "H-E1 - Utilizador inexistente",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/arquivo?utilizadorId=9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "utilizadorId",
+                      "value": "9999"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "H-E2 - Funcionário sem permissão",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/arquivo?utilizadorId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "utilizadorId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "H-E3 - Cliente sem permissão",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/arquivo?utilizadorId=3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "arquivo"
+                  ],
+                  "query": [
+                    {
+                      "key": "utilizadorId",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "H-E4 - Falta o parâmetro",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/arquivo",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "arquivo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tiago - US17 Correspondência",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "S1 - Correspondencia no edificio A",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\":\"Samsung\",\"cor\":\"Preto\",\"tipo\":\"Telemóvel\",\"localRecolhaId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S2 - Maiusculas diferentes",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\":\"samsung\",\"cor\":\"PRETO\",\"tipo\":\"telemóvel\",\"localRecolhaId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S3 - Edificio B",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\":\"Samsung\",\"cor\":\"Preto\",\"tipo\":\"Telemóvel\",\"localRecolhaId\":2}\t",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S4 - Sem correspondencia",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\":\"Apple\",\"cor\":\"Branco\",\"tipo\":\"Telemóvel\",\"localRecolhaId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "E1 - Falta a marca",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"cor\":\"Preto\",\"tipo\":\"Telemóvel\",\"localRecolhaId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2 - Marca em branco",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\":\"   \",\"cor\":\"Preto\",\"tipo\":\"Telemóvel\",\"localRecolhaId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E3 - Falta o edificio",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\":\"Samsung\",\"cor\":\"Preto\",\"tipo\":\"Telemóvel\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E4 - Edificio inexistente",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\":\"Samsung\",\"cor\":\"Preto\",\"tipo\":\"Telemóvel\",\"localRecolhaId\":9999}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E5 - Corpo vazio",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/correspondencias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "correspondencias"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tiago - Prateleiras",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "S1 - Criar prateleira",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"codigoPrateleira\":\"A2\",\"lotacaoPrateleira\":10,\"armazemId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S2 - Seguir o location",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S3 - Listar todas",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-S1 - Eliminar prateleira vazia",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-S2 - Comfirmar eliminação",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "E1 - Falta o código",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"lotacaoPrateleira\":10,\"armazemId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2 - Código em branco",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"codigoPrateleira\":\"   \",\"lotacaoPrateleira\":10,\"armazemId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E3 - Falta a lotaçao",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"codigoPrateleira\":\"A3\",\"armazemId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E4 - Lotaçao zero",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"codigoPrateleira\":\"A3\",\"lotacaoPrateleira\":0,\"armazemId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E5 - Lotaçao negativa",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"codigoPrateleira\":\"A3\",\"lotacaoPrateleira\":-5,\"armazemId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E6 - Falta o armazem",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"codigoPrateleira\":\"A3\",\"lotacaoPrateleira\":10}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E7 - Armazem inexistente",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"codigoPrateleira\":\"A3\",\"lotacaoPrateleira\":10,\"armazemId\":9999}\t",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E8 - Prateleira inexistente",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "9999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-E1 - Prateleira com objetos",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/1?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "1"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-E2 - Prateleira inexistente",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/9999?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "9999"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-E3 - Funcionario inexistente",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3?funcionarioId=9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "9999"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-E4 - Utilizador nao e funcionario",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3?funcionarioId=3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-E5 - Funcionario de outro edificio",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3?funcionarioId=2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-E6  - Falta o funcionario",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D-E7 - Eliminar duas vezes",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/prateleiras/3?funcionarioId=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "prateleiras",
+                    "3"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tiago - Armazéns",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "S1 - Criar armazém",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"Armazem C\",\"localId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S2 - Consultar por id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S3 - Listar todos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "S4 - Atualizar",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"Armazem C Renomeado\",\"localId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "E1 - Falta o nome",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"localId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2 - Nome em branco",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"   \",\"localId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E3 -  Falta o local",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"Armazem D\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E4 - Local inexistente",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"Armazem D\",\"localId\":9999}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E5 - Corpo vazio",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E6 - Armazem inexistente",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "9999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E7 - Atualizar inexistente",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"X\",\"localId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "9999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E8 - Atualizar com nome em branco",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"\",\"localId\":1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E9 - Atualizar com local inexistente",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nomeArmazem\":\"X\",\"localId\":9999}\t",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "3"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E10 - Eliminar inexistente",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/9999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "9999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E11 - Eliminar armazem com prateleiras",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/armazens/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "armazens",
+                    "1"
                   ]
                 }
               },
