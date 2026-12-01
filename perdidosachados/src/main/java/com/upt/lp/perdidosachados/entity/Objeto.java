@@ -15,7 +15,7 @@ public class Objeto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+ 
     /** data e hora da perda ou descoberta do objeto */
     @Column(name = "data_hora_perda")
     private LocalDateTime data;

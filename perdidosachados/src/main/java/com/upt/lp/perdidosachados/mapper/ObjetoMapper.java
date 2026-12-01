@@ -20,7 +20,7 @@ public class ObjetoMapper {
             objeto.getId(),
             objeto.getData(),
             objeto.getMarca(),
-            objeto.getTipo(),
+            objeto.getTipo(), 
             objeto.getCor(),
             objeto.getEstado(),
 

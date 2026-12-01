@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * @param localRecolhaId identificador do local de recolha
  */
 public record ObjetoDTO(
-    Long id,
+    Long id, 
     LocalDateTime dataHoraPerda,
     String marca,
     String tipo,

@@ -27,7 +27,7 @@ public interface ObjetoRepository extends JpaRepository<Objeto, Long> {
      * @param tipo tipo a procurar
      * @return lista de objetos encontrados
      */
-    List<Objeto> findByTipoIgnoreCase(String tipo);
+    List<Objeto> findByTipoIgnoreCase(String tipo); 
 
     /**
      * procura objetos pela cor
