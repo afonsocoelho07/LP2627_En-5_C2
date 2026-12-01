@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.upt.lp.perdidosachados.dto.ArmazemDTO;
 import com.upt.lp.perdidosachados.entity.Armazem;
@@ -13,17 +14,22 @@ import com.upt.lp.perdidosachados.entity.Local;
 import com.upt.lp.perdidosachados.mapper.ArmazemMapper;
 import com.upt.lp.perdidosachados.repository.ArmazemRepository;
 import com.upt.lp.perdidosachados.repository.LocalRepository;
+import com.upt.lp.perdidosachados.repository.ObjetoRepository;
+import com.upt.lp.perdidosachados.entity.Prateleira;
 
 @Service
 public class ArmazemService {
 
     private final ArmazemRepository armazemRepository;
     private final LocalRepository localRepository;
+    private final ObjetoRepository objetoRepository;
 
     public ArmazemService(ArmazemRepository armazemRepository,
-                          LocalRepository localRepository) {
+                          LocalRepository localRepository,
+                          ObjetoRepository objetoRepository) {
         this.armazemRepository = armazemRepository;
         this.localRepository = localRepository;
+        this.objetoRepository = objetoRepository;
     }
 
     public Armazem criarArmazem(ArmazemDTO dto) {
@@ -72,15 +78,21 @@ public class ArmazemService {
         return armazemRepository.save(armazem);
     }
 
+    @Transactional
     public void eliminarArmazem(Long id) {
 
         Armazem armazem = getArmazem(id);
 
-        if (!armazem.getPrateleiras().isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Não é possível eliminar um armazém que contém prateleiras"
-            );
+        for (Prateleira prateleira : armazem.getPrateleiras()) {
+
+            if (objetoRepository.existsByPrateleiraId(prateleira.getId())) {
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Não é possível eliminar o armazém porque a prateleira "
+                        + prateleira.getCodigoPrateleira()
+                        + " contém objetos."
+                );
+            }
         }
 
         armazemRepository.delete(armazem);

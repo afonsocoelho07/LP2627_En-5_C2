@@ -26,6 +26,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
+
 @RestController
 @RequestMapping("/api/armazens")
 public class ArmazemController {
@@ -169,7 +170,8 @@ public class ArmazemController {
 
     @Operation(
         summary = "Eliminar um armazém",
-        description = "Elimina um armazém, desde que não contenha prateleiras."
+        description = "Elimina um armazém e as respetivas prateleiras "
+                + "em cascata, desde que nenhuma contenha objetos."
     )
     @ApiResponses({
         @ApiResponse(
@@ -186,7 +188,7 @@ public class ArmazemController {
         ),
         @ApiResponse(
             responseCode = "409",
-            description = "Armazém contém prateleiras",
+            description = "Uma ou mais prateleiras contêm objetos",
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(type = "object")
@@ -196,6 +198,7 @@ public class ArmazemController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminarArmazem(@PathVariable Long id) {
+
         armazemService.eliminarArmazem(id);
     }
 }
