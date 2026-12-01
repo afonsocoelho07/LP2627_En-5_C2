@@ -140,39 +140,48 @@ public class PrateleiraController {
 		return PrateleiraMapper.toDTO(p);
 	}
 	
-	@Operation(
-		    summary = "Eliminar uma prateleira",
-		    description = "O funcionário elimina uma prateleira vazia do seu local de trabalho. Se a prateleira tiver objetos associados, a eliminação é recusada."
-		)
-		@ApiResponses({
-		    @ApiResponse(responseCode = "204", description = "Prateleira eliminada com sucesso"),
-		    @ApiResponse(
-		        responseCode = "403",
-		        description = "Utilizador sem permissão: não é funcionário ou a prateleira pertence a outro local",
-		        content = @Content(mediaType = "application/json", schema = @Schema(type = "object"))
-		    ),
-		    @ApiResponse(
-		        responseCode = "404",
-		        description = "Prateleira ou funcionário não encontrado",
-		        content = @Content(mediaType = "application/json", schema = @Schema(type = "object"))
-		    ),
-		    @ApiResponse(
-		        responseCode = "409",
-		        description = "A prateleira não está vazia ou o funcionário não tem local de trabalho",
-		        content = @Content(mediaType = "application/json", schema = @Schema(type = "object"))
-		    )
-	})
-	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> eliminar(
-			@PathVariable("id") Long id,
-			@RequestParam("funcionarioId") Long funcionarioId) {
-		prateleiraService.eliminarPrateleira(id, funcionarioId);
-		
-		return ResponseEntity.noContent().build();
-	}
-	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> eliminarPrateleira(@PathVariable Long id) {
-	    prateleiraService.eliminarPrateleira(id);
-	    return ResponseEntity.noContent().build(); // 204 No Content
-	}
+    @Operation(
+            summary = "Eliminar uma prateleira",
+            description = "O funcionário elimina uma prateleira vazia do seu local de trabalho. Se a prateleira tiver objetos associados, a eliminação é recusada."
+        )
+        @ApiResponses({
+            @ApiResponse(
+                responseCode = "204",
+                description = "Prateleira eliminada com sucesso"
+            ),
+            @ApiResponse(
+                responseCode = "403",
+                description = "Utilizador sem permissão: não é funcionário ou a prateleira pertence a outro local",
+                content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(type = "object")
+                )
+            ),
+            @ApiResponse(
+                responseCode = "404",
+                description = "Prateleira ou funcionário não encontrado",
+                content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(type = "object")
+                )
+            ),
+            @ApiResponse(
+                responseCode = "409",
+                description = "A prateleira não está vazia ou o funcionário não tem local de trabalho",
+                content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(type = "object")
+                )
+            )
+        })
+        @DeleteMapping("/{id}")
+        public ResponseEntity<Void> eliminar(
+                @PathVariable("id") Long id,
+                @RequestParam("funcionarioId") Long funcionarioId) {
+
+            prateleiraService.eliminarPrateleira(id, funcionarioId);
+
+            return ResponseEntity.noContent().build();
+        }
 }
+
