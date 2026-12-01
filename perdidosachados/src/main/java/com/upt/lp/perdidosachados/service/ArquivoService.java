@@ -1,0 +1,44 @@
+package com.upt.lp.perdidosachados.service;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.upt.lp.perdidosachados.entity.Objeto;
+import com.upt.lp.perdidosachados.entity.Utilizador;
+import com.upt.lp.perdidosachados.repository.ObjetoRepository;
+import com.upt.lp.perdidosachados.repository.UtilizadorRepository;
+
+@Service
+public class ArquivoService {
+	
+		
+	private final ObjetoRepository objetoRepository;
+	private final UtilizadorRepository utilizadorRepository;
+	    
+	public ArquivoService(ObjetoRepository objetoRepository,
+	    	UtilizadorRepository utilizadorRepository) {
+	    this.objetoRepository = objetoRepository;
+	    this.utilizadorRepository = utilizadorRepository;
+	}
+	
+	public List<Objeto> consultarHistorico(Long utilizadorId) {
+		Utilizador utilizador = utilizadorRepository
+				.findById(utilizadorId)
+				.orElseThrow(() -> new ResponseStatusException(
+						HttpStatus.NOT_FOUND,
+						"Utilizador não encontrado"
+				));
+		
+		if (!"Admin".equalsIgnoreCase(utilizador.getTipoUtilizador())) {
+			throw new ResponseStatusException(
+					HttpStatus.FORBIDDEN,
+					"Apenas o administrador pode consultar o histórico"
+					);
+		}
+		
+		return objetoRepository.findByEstadoIgnoreCase("Arquivado");
+	}
+}
