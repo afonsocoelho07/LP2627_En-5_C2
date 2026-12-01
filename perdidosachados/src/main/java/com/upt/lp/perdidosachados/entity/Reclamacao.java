@@ -151,6 +151,7 @@ public class Reclamacao {
     public Objeto getObjeto() { 
         return objeto; }
 
+    
     /**
      * associa uma coisa a esta queixa
      * 
