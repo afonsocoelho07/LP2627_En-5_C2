@@ -20,7 +20,7 @@ import com.upt.lp.perdidosachados.repository.LocalRepository;
 
 /**
  * gere as funcionalidades e regras de negocio dos objetos
- */ 
+ */
 @Service
 public class ObjetoService {
 

@@ -829,7 +829,7 @@ public class ObjetoController {
             description = "Objetos encontrados com sucesso"
         ),
         @ApiResponse(
-            responseCode = "404", 
+            responseCode = "404",
             description = "Utilizador não encontrado"
         )
     })

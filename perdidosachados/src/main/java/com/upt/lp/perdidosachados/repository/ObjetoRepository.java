@@ -57,6 +57,8 @@ public interface ObjetoRepository extends JpaRepository<Objeto, Long> {
          + "'Arquivado (Correspondido)', 'Arquivado', "
          + "'Doado/Eliminado', 'Expirado (No Armazém)')")
     long contarObjetosPrateleira(@Param("idPrat") Long idPrat);
+    
+    boolean existsByPrateleiraId(Long prateleiraId);
 
     /**
      * verifica se existem objetos associados a uma prateleira

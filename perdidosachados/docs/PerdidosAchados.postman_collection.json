@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "cde16a1d-a959-4960-b7c1-4d2b818a3aaa",
+    "_postman_id": "3c7ef8da-c5c6-467c-a008-d24b534aaa6e",
     "name": "Perdidos e Achados - Grupo 5",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "59339556",
-    "_collection_link": "https://go.postman.co/collection/59339556-cde16a1d-a959-4960-b7c1-4d2b818a3aaa?source=collection_link"
+    "_exporter_id": "59339669",
+    "_collection_link": "https://go.postman.co/collection/59339669-3c7ef8da-c5c6-467c-a008-d24b534aaa6e?source=collection_link"
   },
   "item": [
     {
@@ -1091,6 +1091,609 @@
               "let nome = pm.info.requestName;\r\n\r\nif (nome.startsWith(\"03\") ||\r\n    nome.startsWith(\"10\") ||\r\n    nome.startsWith(\"19\") ||\r\n    nome.startsWith(\"20\")) {\r\n\r\n    pm.test(\"Estado HTTP 201\", function () {\r\n        pm.response.to.have.status(201);\r\n    });\r\n\r\n} else {\r\n\r\n    pm.test(\"Estado HTTP 200\", function () {\r\n        pm.response.to.have.status(200);\r\n    });\r\n}"
             ]
           }
+        }
+      ]
+    },
+    {
+      "name": "Reclamaçao",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "01 - Listar todas as reclamações",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Estado HTTP 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Consultar reclamação por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/13",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "13"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Registar reclamação",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"detalhes\": \"Objeto entregue com risco na lateral\",\r\n  \"estado\": \"PENDENTE\",\r\n  \"objetoId\": null,\r\n  \"utilizadorId\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Atualizar reclamação",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"detalhes\": \"Detalhes atualizados após análise\",\r\n  \"estado\": \"RESOLVIDA\",\r\n  \"motivoRejeicao\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/17",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "17"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Eliminar reclamação",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/18",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "18"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "01 - Reclamação inexistente (GET)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/999999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Objeto inexistente ao criar reclamação (POST)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"detalhes\": \"Teste com objeto inexistente\",\r\n  \"estado\": \"PENDENTE\",\r\n  \"objetoId\": 999999,\r\n  \"utilizadorId\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Eliminar reclamação inexistente (DELETE)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/reclamacoes/999999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "reclamacoes",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Locais",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "01 - Listar locais",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/locais",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Criar local",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nomeEdificio\": \"Edifício de teste\",\r\n  \"descricaoLocal\": \"Balcão de levantamento\",\r\n  \"horaInicio\": \"09:00\",\r\n  \"horaFim\": \"18:00\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/locais",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Listar cacifos disponíveis",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/locais/6/cacifos-disponiveis",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais",
+                    "6",
+                    "cacifos-disponiveis"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Reservar cacifo disponível",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/locais/6/cacifos/1/reserva?reclamacaoId=11&utilizadorId=20",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais",
+                    "6",
+                    "cacifos",
+                    "1",
+                    "reserva"
+                  ],
+                  "query": [
+                    {
+                      "key": "reclamacaoId",
+                      "value": "11"
+                    },
+                    {
+                      "key": "utilizadorId",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Confirmar depósito",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/locais/cacifos/1/deposito?funcionarioId=22",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais",
+                    "cacifos",
+                    "1",
+                    "deposito"
+                  ],
+                  "query": [
+                    {
+                      "key": "funcionarioId",
+                      "value": "22"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 - Abrir cacifo com código válido",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"codigo\": \"{{codigoLevantamento}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/locais/cacifos/1/abertura",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais",
+                    "cacifos",
+                    "1",
+                    "abertura"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "01 - Criar local sem corpo",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/locais",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Reservar cacifo já reservado",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/locais/6/cacifos/1/reserva?reclamacaoId=11&utilizadorId=20",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais",
+                    "6",
+                    "cacifos",
+                    "1",
+                    "reserva"
+                  ],
+                  "query": [
+                    {
+                      "key": "reclamacaoId",
+                      "value": "11"
+                    },
+                    {
+                      "key": "utilizadorId",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Abrir cacifo com código errado",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"codigo\": \"22106678\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/locais/cacifos/1/abertura",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais",
+                    "cacifos",
+                    "1",
+                    "abertura"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Abrir cacifo com prazo expirado",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"codigo\": \"{{codigoLevantamento}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/locais/cacifos/1/abertura",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "locais",
+                    "cacifos",
+                    "1",
+                    "abertura"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Agendamentos",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "01 - Agendar com cacifo livre",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"localId\": 6, \"cacifoId\": 5, \"dataHora\": \"2026-12-02T20:24:01\", \"reclamacaoId\": 16, \"utilizadorId\": 20}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/com-cacifo",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "com-cacifo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "01 - Agendar com cacifo ocupado",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"localId\": 6,\r\n  \"cacifoId\": 2,\r\n  \"reclamacaoId\": 11,\r\n  \"utilizadorId\": 20,\r\n  \"dataHora\": \"2026-12-10T10:00:00\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/com-cacifo",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "com-cacifo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
         }
       ]
     }
