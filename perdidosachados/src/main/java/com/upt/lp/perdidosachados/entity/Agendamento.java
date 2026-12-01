@@ -92,6 +92,15 @@ public class Agendamento {
     public void setObjeto(Objeto objeto) {  
         this.objeto = objeto; 
     }
+    
+    /**
+     * define a data e hora do agendamento
+     *
+     * @param dataHora a nova data e hora
+     */
+    public void setDataHora(LocalDateTime dataHora) {
+        this.dataHora = dataHora;
+    }
 
     /**
      * transforma o agendamento numa frase com os dados principais

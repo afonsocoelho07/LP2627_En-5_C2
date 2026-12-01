@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "3c7ef8da-c5c6-467c-a008-d24b534aaa6e",
+    "_postman_id": "e5fe95c3-0468-49d8-a812-a4d229638b4d",
     "name": "Perdidos e Achados - Grupo 5",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "59339669",
-    "_collection_link": "https://go.postman.co/collection/59339669-3c7ef8da-c5c6-467c-a008-d24b534aaa6e?source=collection_link"
+    "_exporter_id": "59339700",
+    "_collection_link": "https://go.postman.co/collection/59339700-e5fe95c3-0468-49d8-a812-a4d229638b4d?source=collection_link"
   },
   "item": [
     {
@@ -1669,6 +1669,247 @@
                 }
               },
               "response": []
+            },
+            {
+              "name": "02 - Criar novo agendamento",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos?objetoId=1&utilizadorId=1&dataHora=2026-12-15T14:30:00",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos"
+                  ],
+                  "query": [
+                    {
+                      "key": "objetoId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "utilizadorId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "dataHora",
+                      "value": "2026-12-15T14:30:00"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Listar todos os agendamentos",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "04 - Obter agendamento por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "05 - Listar agendamento por Utilizado específico",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/utilizador/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "utilizador",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 - Obter agendamento por Objeto",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/objeto/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "objeto",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07 - Filtrar agendamento por intervalo de datas",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/intervalo?inicio=2026-12-01T00:00:00&fim=2026-12-31T23:59:59",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "intervalo"
+                  ],
+                  "query": [
+                    {
+                      "key": "inicio",
+                      "value": "2026-12-01T00:00:00"
+                    },
+                    {
+                      "key": "fim",
+                      "value": "2026-12-31T23:59:59"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "08 - Listar agendamentos futuros",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/futuros",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "futuros"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "09 - Reagendar data e hora",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/1?novaDataHora=2026-12-20T16:00:00",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "1"
+                  ],
+                  "query": [
+                    {
+                      "key": "novaDataHora",
+                      "value": "2026-12-20T16:00:00"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "10 - Concluir levantamento do objeto",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/1/concluir",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "1",
+                    "concluir"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "11 - Cancelar um Agendamento",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
             }
           ]
         },
@@ -1700,6 +1941,74 @@
                     "api",
                     "agendamentos",
                     "com-cacifo"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "02 - Tentar agendar mesmo objeto",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos?objetoId=1&utilizadorId=1&dataHora=2026-12-16T10:00:00",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos"
+                  ],
+                  "query": [
+                    {
+                      "key": "objetoId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "utilizadorId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "dataHora",
+                      "value": "2026-12-16T10:00:00"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "03 - Agendar data do passado",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos?objetoId=2&utilizadorId=1&dataHora=2025-01-10T10:00:00",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos"
+                  ],
+                  "query": [
+                    {
+                      "key": "objetoId",
+                      "value": "2"
+                    },
+                    {
+                      "key": "utilizadorId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "dataHora",
+                      "value": "2025-01-10T10:00:00"
+                    }
                   ]
                 }
               },
