@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.upt.lp.perdidosachados.service.AgendamentoService;
 
+/**
+ * Expõe a confirmação de um agendamento com seleção de cacifo.
+ */
 @RestController
 @RequestMapping("/api/agendamentos")
 public class AgendamentoController {
@@ -21,6 +24,9 @@ public class AgendamentoController {
         this.agendamentoService = agendamentoService;
     }
 
+    /**
+     * Recebe os dados da marcação e devolve o identificador do agendamento criado.
+     */
     @PostMapping("/com-cacifo")
     @ResponseStatus(HttpStatus.CREATED)
     public AgendamentoCriado confirmarComCacifo(@RequestBody AgendarComCacifoPedido pedido) {
