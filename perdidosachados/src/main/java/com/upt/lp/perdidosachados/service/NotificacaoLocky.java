@@ -5,6 +5,9 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+/**
+ * Envia por SMTP o código de levantamento gerado no depósito.
+ */
 @Component
 public class NotificacaoLocky {
 
@@ -14,6 +17,11 @@ public class NotificacaoLocky {
         this.mailSender = mailSender;
     }
 
+    /**
+     * Envia a mensagem após a confirmação da transação que guardou o código.
+     *
+     * @param evento destinatário e código a enviar
+     */
     @TransactionalEventListener
     public void enviar(CodigoGerado evento) {
         SimpleMailMessage mensagem = new SimpleMailMessage();

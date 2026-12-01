@@ -25,6 +25,9 @@ import com.upt.lp.perdidosachados.repository.LockyRepository;
 import com.upt.lp.perdidosachados.repository.ReclamacaoRepository;
 import com.upt.lp.perdidosachados.repository.UtilizadorRepository;
 
+/**
+ * Gere locais e aplica as regras de reserva, depósito, abertura e retorno dos cacifos.
+ */
 @Service
 public class LocalService {
 
@@ -53,10 +56,24 @@ public class LocalService {
         this.transactionTemplate = transactionTemplate;
     }
 
+    /**
+     * Devolve os locais registados.
+     *
+     * @return lista de locais guardados
+     */
     public List<Local> listarLocais() {
         return localRepository.findAll();
     }
 
+    /**
+     * Guarda um novo local.
+     *
+     * @param nomeEdificio nome do edifício
+     * @param descricaoLocal descrição do local
+     * @param horaInicio hora de abertura
+     * @param horaFim hora de fecho
+     * @return local guardado com o identificador atribuído
+     */
     public Local criarLocal(
             String nomeEdificio,
             String descricaoLocal,
@@ -67,11 +84,25 @@ public class LocalService {
         return localRepository.save(local);
     }
 
+    /**
+     * Consulta os cacifos livres de um local.
+     *
+     * @param localId identificador do local
+     * @return cacifos livres no local indicado
+     */
     public List<Locky> listarCacifosDisponiveis(Long localId) {
         return lockyRepository.findByPontoLocky_Local_IdAndEstado(
                 localId, EstadoLocky.LIVRE);
     }
 
+    /**
+     * Valida a reclamação e reserva o cacifo escolhido na mesma transação.
+     *
+     * @param localId identificador do local escolhido
+     * @param cacifoId identificador do cacifo a reservar
+     * @param reclamacaoId identificador da reclamação aprovada
+     * @param utilizadorId identificador do utente da reclamação
+     */
     @Transactional
     public void reservarCacifo(
             Long localId, Long cacifoId, Long reclamacaoId, Long utilizadorId) {
@@ -102,6 +133,12 @@ public class LocalService {
         }
     }
 
+    /**
+     * Confirma o depósito, regista o prazo e gera o código de levantamento. Repete até três vezes se houver colisão na restrição do código. A notificação é enviada após a confirmação da transação.
+     *
+     * @param cacifoId identificador do cacifo reservado
+     * @param funcionarioId identificador do funcionário que confirma o depósito
+     */
     public void confirmarDeposito(Long cacifoId, Long funcionarioId) {
         for (int tentativa = 1; tentativa <= 3; tentativa++) {
             try {
@@ -181,6 +218,13 @@ public class LocalService {
         eventPublisher.publishEvent(new CodigoGerado(destinatario.getEmail(), codigo));
     }
     
+    /**
+     * Valida o código e o prazo. Uma tentativa com código incorreto pode atualizar o contador de falhas.
+     *
+     * @param cacifoId identificador do cacifo
+     * @param codigo código fornecido pelo utente
+     * @return verdadeiro se a abertura foi autorizada
+     */
     @Transactional
     public boolean abrirCacifo(Long cacifoId, String codigo) {
         if (codigo == null || codigo.isBlank()) {
@@ -195,6 +239,11 @@ public class LocalService {
         return cacifo.abrirComCodigo(codigo);
     }
     
+    /**
+     * Regista o retorno dos objetos com prazo expirado e liberta os cacifos na mesma transação.
+     *
+     * @return número de objetos cujo retorno foi registado
+     */
     @Transactional
     public int processarRetornosExpirados() {
         LocalDateTime agora = LocalDateTime.now();

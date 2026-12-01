@@ -17,6 +17,9 @@ import com.upt.lp.perdidosachados.entity.Local;
 import com.upt.lp.perdidosachados.service.LocalService;
 
 
+/**
+ * Expõe operações REST de locais e do fluxo de levantamento em cacifos.
+ */
 @RestController
 @RequestMapping("/api/locais")
 public class LocalController {
@@ -27,6 +30,9 @@ public class LocalController {
         this.localService = localService;
     }
 
+    /**
+     * Lista os locais registados.
+     */
     @GetMapping
     public List<LocalResumo> listarLocais() {
         return localService.listarLocais().stream()
@@ -34,6 +40,9 @@ public class LocalController {
                 .toList();
     }
 
+    /**
+     * Cria um local com os dados do pedido.
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public LocalResumo criarLocal(@RequestBody CriarLocalPedido pedido) {
@@ -55,6 +64,9 @@ public class LocalController {
                 local.getHoraFim());
     }
     
+    /**
+     * Lista os cacifos livres de um local e devolve os respetivos identificadores.
+     */
     @GetMapping("/{id}/cacifos-disponiveis")
     public List<CacifoResumo> listarCacifosDisponiveis(@PathVariable("id") Long id) {
         return localService.listarCacifosDisponiveis(id).stream()
@@ -64,6 +76,9 @@ public class LocalController {
                 .toList();
     }
     
+    /**
+     * Reserva um cacifo para a reclamação indicada.
+     */
     @PostMapping("/{localId}/cacifos/{cacifoId}/reserva")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void reservarCacifo(
@@ -74,6 +89,9 @@ public class LocalController {
         localService.reservarCacifo(localId, cacifoId, reclamacaoId, utilizadorId);
     }
     
+    /**
+     * Confirma o depósito através de um funcionário do local.
+     */
     @PostMapping("/cacifos/{cacifoId}/deposito")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void confirmarDeposito(
@@ -82,6 +100,9 @@ public class LocalController {
         localService.confirmarDeposito(cacifoId, funcionarioId);
     }
 
+    /**
+     * Autoriza a abertura mediante um código de levantamento válido e dentro do prazo.
+     */
     @PostMapping("/cacifos/{cacifoId}/abertura")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void abrirCacifo(

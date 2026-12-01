@@ -13,6 +13,9 @@ import com.upt.lp.perdidosachados.repository.AgendamentoRepository;
 import com.upt.lp.perdidosachados.repository.ReclamacaoRepository;
 
 
+/**
+ * Coordena a criação do agendamento e a reserva do cacifo.
+ */
 @Service
 public class AgendamentoService {
 
@@ -29,6 +32,16 @@ public class AgendamentoService {
         this.localService = localService;
     }
     
+    /**
+     * Reserva o cacifo e guarda o agendamento na mesma transação.
+     *
+     * @param localId identificador do local escolhido
+     * @param cacifoId identificador do cacifo escolhido
+     * @param reclamacaoId identificador da reclamação aprovada
+     * @param utilizadorId identificador do utente da reclamação
+     * @param dataHora data e hora futuras da recolha
+     * @return identificador do agendamento criado
+     */
     @Transactional
     public Long confirmarComCacifo(
             Long localId, Long cacifoId, Long reclamacaoId,
