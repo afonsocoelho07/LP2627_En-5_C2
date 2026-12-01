@@ -1047,6 +1047,9 @@
           },
           "409": {
             "description": "Local de trabalho, reserva ou e-mail em falta para confirmar o depósito"
+          },
+          "503": {
+            "description": "Esgotadas as tentativas de gerar um código de levantamento único"
           }
         }
       }
@@ -1097,6 +1100,82 @@
             "description": "Cacifo não encontrado"
           }
         }
+      }
+    },
+    "/api/agendamentos/com-cacifo": {
+      "post": {
+        "description": "Reserva o cacifo para a reclamação e grava o agendamento na mesma transação.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "localId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "reclamacaoId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "dataHora": {
+                    "type": "string",
+                    "example": "2026-12-10T10:00:00",
+                    "description": "Data e hora locais futuras em formato ISO, sem fuso horário"
+                  },
+                  "cacifoId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "utilizadorId": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                },
+                "required": [
+                  "localId",
+                  "cacifoId",
+                  "reclamacaoId",
+                  "utilizadorId",
+                  "dataHora"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Agendamento criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Data ou corpo do pedido inválidos"
+          },
+          "403": {
+            "description": "A reclamação não pertence ao utilizador"
+          },
+          "404": {
+            "description": "Reclamação ou cacifo não encontrado no local"
+          },
+          "409": {
+            "description": "Reclamação incompatível com a reserva ou cacifo indisponível"
+          }
+        },
+        "summary": "Confirmar agendamento com cacifo"
       }
     }
   },

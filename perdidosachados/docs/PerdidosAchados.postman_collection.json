@@ -1401,6 +1401,81 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Agendamentos",
+      "item": [
+        {
+          "name": "Testes de sucesso",
+          "item": [
+            {
+              "name": "01 - Agendar com cacifo livre",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"localId\": 6, \"cacifoId\": 5, \"dataHora\": \"2026-12-02T20:24:01\", \"reclamacaoId\": 16, \"utilizadorId\": 20}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/com-cacifo",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "com-cacifo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Testes de erro",
+          "item": [
+            {
+              "name": "01 - Agendar com cacifo ocupado",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"localId\": 6,\r\n  \"cacifoId\": 2,\r\n  \"reclamacaoId\": 11,\r\n  \"utilizadorId\": 20,\r\n  \"dataHora\": \"2026-12-10T10:00:00\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/agendamentos/com-cacifo",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "agendamentos",
+                    "com-cacifo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }
