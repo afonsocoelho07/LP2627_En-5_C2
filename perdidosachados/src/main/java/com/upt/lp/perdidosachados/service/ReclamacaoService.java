@@ -88,6 +88,7 @@ public class ReclamacaoService {
                 ? dadosAtualizados.getEstado()
                 : existente.getEstado();
 
+        
         Reclamacao atualizada = new Reclamacao(novaData, novosDetalhes, novoEstado);
         atualizada.setObjeto(dadosAtualizados.getObjeto() != null ? dadosAtualizados.getObjeto() : existente.getObjeto());
         atualizada.setUtilizador(dadosAtualizados.getUtilizador() != null ? dadosAtualizados.getUtilizador() : existente.getUtilizador());

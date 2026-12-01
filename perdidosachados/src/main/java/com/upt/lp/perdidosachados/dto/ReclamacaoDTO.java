@@ -59,6 +59,7 @@ public class ReclamacaoDTO {
         return utilizadorId;
     }
 
+    
     public void setUtilizadorId(Long utilizadorId) {
         this.utilizadorId = utilizadorId;
     }
