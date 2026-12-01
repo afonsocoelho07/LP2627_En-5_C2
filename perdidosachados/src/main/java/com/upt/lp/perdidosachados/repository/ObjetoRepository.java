@@ -52,21 +52,19 @@ public interface ObjetoRepository extends JpaRepository<Objeto, Long> {
      * @return numero de objetos que ocupam a prateleira
      */
     @Query("SELECT COUNT(o) FROM Objeto o "
-         + "WHERE o.prateleira.id = :idPrat "
-         + "AND o.estado NOT IN ('Concluído', "
-         + "'Arquivado (Correspondido)', 'Arquivado', "
-         + "'Doado/Eliminado', 'Expirado (No Armazém)')")
-    long contarObjetosPrateleira(@Param("idPrat") Long idPrat);
-    
-    boolean existsByPrateleiraId(Long prateleiraId);
+            + "WHERE o.prateleira.id = :idPrat "
+            + "AND o.estado NOT IN ('Concluído', "
+            + "'Arquivado (Correspondido)', 'Arquivado', "
+            + "'Doado/Eliminado', 'Expirado (No Armazém)')")
+       long contarObjetosPrateleira(@Param("idPrat") Long idPrat);
 
-    /**
-     * verifica se existem objetos associados a uma prateleira
-     *
-     * @param prateleiraId identificador da prateleira
-     * @return verdadeiro se existirem objetos associados
-     */
-    boolean existsByPrateleiraId(Long prateleiraId);
+       /**
+        * verifica se existem objetos associados a uma prateleira
+        *
+        * @param prateleiraId identificador da prateleira
+        * @return verdadeiro se existirem objetos associados
+        */
+       boolean existsByPrateleiraId(Long prateleiraId);
 
     /**
      * procura objetos pela marca ou tipo atraves de uma palavra
