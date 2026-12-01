@@ -202,3 +202,9 @@ public class ArmazemController {
         armazemService.eliminarArmazem(id);
     }
 }
+
+
+
+
+
+
