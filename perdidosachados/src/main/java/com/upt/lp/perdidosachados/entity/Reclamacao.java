@@ -184,6 +184,7 @@ public class Reclamacao {
     }
     /**
      * altera a data da reclamacao
+     * @param dataReclamacao data reclamacao
      */
     public void setDataReclamacao(LocalDateTime dataReclamacao) {
         this.dataReclamacao = dataReclamacao;
@@ -191,15 +192,36 @@ public class Reclamacao {
 
     /**
      * altera os detalhes da reclamacao
+     * @param detalhes detalhes
      */
     public void setDetalhes(String detalhes) {
         this.detalhes = detalhes;
     }
 
+    /**
+     * devolve tipo levantamento
+     *
+     * @return tipo levantamento
+     */
     public String getTipoLevantamento() { return tipoLevantamento; }
+    /**
+     * devolve local levantamento
+     *
+     * @return local levantamento
+     */
     public Local getLocalLevantamento() { return localLevantamento; }
+    /**
+     * devolve ponto locky escolhido
+     *
+     * @return ponto locky escolhido
+     */
     public PontoLocky getPontoLockyEscolhido() { return pontoLockyEscolhido; }
 
+    /**
+     * escolher presencial
+     *
+     * @param local local
+     */
     public void escolherPresencial(Local local) {
         if (local == null) throw new IllegalArgumentException("Local obrigatorio.");
         tipoLevantamento = "PRESENCIAL";
@@ -207,6 +229,11 @@ public class Reclamacao {
         pontoLockyEscolhido = null;
     }
 
+    /**
+     * escolher locky
+     *
+     * @param ponto ponto
+     */
     public void escolherLocky(PontoLocky ponto) {
         if (ponto == null) throw new IllegalArgumentException("Ponto Locky obrigatorio.");
         tipoLevantamento = "LOCKY";

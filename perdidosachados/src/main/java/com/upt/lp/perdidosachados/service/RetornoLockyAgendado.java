@@ -11,6 +11,11 @@ public class RetornoLockyAgendado {
 
     private final LocalService localService;
 
+    /**
+     * cria retorno locky agendado
+     *
+     * @param localService servico de local
+     */
     public RetornoLockyAgendado(LocalService localService) {
         this.localService = localService;
     }

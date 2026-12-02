@@ -121,6 +121,8 @@ public class UtilizadorController {
     }
     /**
      * devolve os utilizadores com o tipo indicado
+     * @param tipo tipo
+     * @return resposta http com o resultado da operacao
      */
     @GetMapping("/tipo/{tipo}")
     @Operation(summary = "Listar utilizadores por tipo")
@@ -129,10 +131,22 @@ public class UtilizadorController {
         return ResponseEntity.ok(utilizadorService.listarPorTipo(tipo));
     }
 
+    /**
+     * login por email ou contacto
+     *
+     * @param pedido dados enviados no pedido
+     * @return resposta http com o resultado da operacao
+     */
     @PostMapping("/login")
     @Operation(summary = "Login por email ou contacto")
     public ResponseEntity<UtilizadorDTO> fazerLogin(@RequestBody LoginPedido pedido) {
         return ResponseEntity.ok(utilizadorService.fazerLogin(pedido.identificador(), pedido.password()));
     }
+    /**
+     * representa login pedido
+     *
+     * @param identificador email ou contacto do utilizador
+     * @param password palavra passe do utilizador
+     */
     public record LoginPedido(String identificador, String password) { }
 }

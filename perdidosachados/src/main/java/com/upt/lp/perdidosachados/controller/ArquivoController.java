@@ -20,16 +20,30 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
+/**
+ * pedidos http relativos a arquivo
+ */
 @RestController
 @RequestMapping("/api/arquivo")
 public class ArquivoController {
 	
 	private final ArquivoService arquivoService;
 	
+	/**
+	 * cria arquivo controller
+	 *
+	 * @param arquivoService servico de arquivo
+	 */
 	public ArquivoController(ArquivoService arquivoService) {
 		this.arquivoService = arquivoService;
 	}
 	
+	/**
+	 * consultar o historico de arquivo
+	 *
+	 * @param utilizadorId identificador de utilizador
+	 * @return lista dos registos que correspondem a operacao
+	 */
 	@Operation(
 		    summary = "Consultar o histórico de arquivo",
 		    description = "O administrador consulta, em modo de leitura, os processos arquivados. Devolve os objetos com o estado Arquivado."

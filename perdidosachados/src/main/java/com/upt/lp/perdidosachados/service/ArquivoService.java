@@ -11,6 +11,9 @@ import com.upt.lp.perdidosachados.entity.Utilizador;
 import com.upt.lp.perdidosachados.repository.ObjetoRepository;
 import com.upt.lp.perdidosachados.repository.UtilizadorRepository;
 
+/**
+ * regras de negocio de arquivo
+ */
 @Service
 public class ArquivoService {
 	
@@ -18,12 +21,24 @@ public class ArquivoService {
 	private final ObjetoRepository objetoRepository;
 	private final UtilizadorRepository utilizadorRepository;
 	    
+	/**
+	 * cria arquivo service
+	 *
+	 * @param objetoRepository repositorio de objeto
+	 * @param utilizadorRepository repositorio de utilizador
+	 */
 	public ArquivoService(ObjetoRepository objetoRepository,
 	    	UtilizadorRepository utilizadorRepository) {
 	    this.objetoRepository = objetoRepository;
 	    this.utilizadorRepository = utilizadorRepository;
 	}
 	
+	/**
+	 * consultar historico
+	 *
+	 * @param utilizadorId identificador de utilizador
+	 * @return lista dos registos que correspondem a operacao
+	 */
 	public List<Objeto> consultarHistorico(Long utilizadorId) {
 		Utilizador utilizador = utilizadorRepository
 				.findById(utilizadorId)

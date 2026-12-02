@@ -27,16 +27,30 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
 
+/**
+ * pedidos http relativos a armazem
+ */
 @RestController
 @RequestMapping("/api/armazens")
 public class ArmazemController {
 
     private final ArmazemService armazemService;
 
+    /**
+     * cria armazem controller
+     *
+     * @param armazemService servico de armazem
+     */
     public ArmazemController(ArmazemService armazemService) {
         this.armazemService = armazemService;
     }
 
+    /**
+     * criar um armazem
+     *
+     * @param dto dados recebidos para a operacao
+     * @return resultado da operacao em armazem dto
+     */
     @Operation(
         summary = "Criar um armazém",
         description = "Cria um novo armazém associado a um local."
@@ -74,6 +88,11 @@ public class ArmazemController {
         return ArmazemMapper.toDTO(armazem);
     }
 
+    /**
+     * listar armazens
+     *
+     * @return lista dos registos que correspondem a operacao
+     */
     @Operation(
         summary = "Listar armazéns",
         description = "Devolve a lista de todos os armazéns existentes."
@@ -102,6 +121,12 @@ public class ArmazemController {
         return lista;
     }
 
+    /**
+     * consultar um armazem
+     *
+     * @param id identificador do registo
+     * @return armazem
+     */
     @Operation(
         summary = "Consultar um armazém",
         description = "Devolve os dados de um armazém através do seu identificador."
@@ -130,6 +155,13 @@ public class ArmazemController {
         return ArmazemMapper.toDTO(armazem);
     }
 
+    /**
+     * atualizar um armazem
+     *
+     * @param id identificador do registo
+     * @param dto dados recebidos para a operacao
+     * @return resultado da operacao em armazem dto
+     */
     @Operation(
         summary = "Atualizar um armazém",
         description = "Atualiza o nome e o local de um armazém existente."
@@ -168,6 +200,11 @@ public class ArmazemController {
         return ArmazemMapper.toDTO(armazem);
     }
 
+    /**
+     * eliminar um armazem
+     *
+     * @param id identificador do registo
+     */
     @Operation(
         summary = "Eliminar um armazém",
         description = "Elimina um armazém e as respetivas prateleiras "

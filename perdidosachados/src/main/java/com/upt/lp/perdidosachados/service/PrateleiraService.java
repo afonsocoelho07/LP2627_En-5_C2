@@ -16,6 +16,9 @@ import com.upt.lp.perdidosachados.repository.ArmazemRepository;
 import com.upt.lp.perdidosachados.repository.PrateleiraRepository;
 import com.upt.lp.perdidosachados.repository.UtilizadorRepository;
 
+/**
+ * regras de negocio de prateleira
+ */
 @Service
 public class PrateleiraService {
 	
@@ -25,6 +28,14 @@ public class PrateleiraService {
 	
     private final ObjetoRepository objetoRepository;
     
+	/**
+	 * cria prateleira service
+	 *
+	 * @param armazemRepository repositorio de armazem
+	 * @param prateleiraRepository repositorio de prateleira
+	 * @param utilizadoRepository repositorio de utilizado
+	 * @param objetoRepository repositorio de objeto
+	 */
 	public PrateleiraService(ArmazemRepository armazemRepository,
 			PrateleiraRepository prateleiraRepository,
 			UtilizadorRepository utilizadoRepository, ObjetoRepository objetoRepository) {
@@ -35,6 +46,12 @@ public class PrateleiraService {
         this.objetoRepository = objetoRepository;
 	}
 
+	/**
+	 * criar prateleira
+	 *
+	 * @param dto dados recebidos para a operacao
+	 * @return resultado da operacao em prateleira
+	 */
 	public Prateleira criarPrateleira(PrateleiraDTO dto) {
 		
 		if (dto.codigoPrateleira() == null || dto.codigoPrateleira().trim().isEmpty()) {
@@ -78,10 +95,21 @@ public class PrateleiraService {
 		return prateleiraRepository.save(prateleira);
 	}
 	
+	/**
+	 * listar prateleiras
+	 *
+	 * @return lista dos registos que correspondem a operacao
+	 */
 	public List<Prateleira> listarPrateleiras() {
 		return prateleiraRepository.findAll();
 	}
 	
+	/**
+	 * devolve prateleira
+	 *
+	 * @param id identificador do registo
+	 * @return prateleira
+	 */
 	public Prateleira getPrateleira(Long id) {
 		Prateleira prateleira = prateleiraRepository
 								.findById(id)
@@ -92,6 +120,12 @@ public class PrateleiraService {
 		return prateleira;
 	}
 	
+	/**
+	 * eliminar prateleira
+	 *
+	 * @param id identificador do registo
+	 * @param funcionarioId identificador de funcionario
+	 */
 	@Transactional
 	public void eliminarPrateleira(Long id, Long funcionarioId) {
 		Prateleira p = getPrateleira(id);
@@ -135,6 +169,11 @@ public class PrateleiraService {
 		
 		prateleiraRepository.delete(p);
 	}
+	/**
+	 * eliminar prateleira
+	 *
+	 * @param id identificador do registo
+	 */
 	public void eliminarPrateleira(Long id) {
         
         Prateleira prateleira = prateleiraRepository.findById(id)

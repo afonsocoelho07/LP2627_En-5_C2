@@ -15,7 +15,10 @@ import java.time.LocalDateTime;
 })
 public class Locky {
 
-    public enum EstadoLocky { LIVRE, RESERVADO, OCUPADO }
+    /**
+     * estados possiveis de um cacifo
+     */
+    public enum EstadoLocky { /** cacifo disponivel */ LIVRE, /** cacifo atribuido a uma reclamacao */ RESERVADO, /** cacifo com um objeto depositado */ OCUPADO }
 
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final int MAX_TENTATIVAS = 5;
@@ -59,8 +62,17 @@ public class Locky {
     private boolean portaAberta = false;
 
     // O Hibernate precisa de um construtor sem argumentos.
+    /**
+     * cria locky
+     */
     public Locky() { }
 
+    /**
+     * cria locky
+     *
+     * @param codigoCacifo codigo cacifo
+     * @param pontoLocky ponto locky
+     */
     public Locky(String codigoCacifo, PontoLocky pontoLocky) {
         if (codigoCacifo == null || codigoCacifo.isBlank() || pontoLocky == null) {
             throw new IllegalArgumentException("Código e ponto Locky são obrigatórios.");
@@ -69,27 +81,87 @@ public class Locky {
         this.pontoLocky = pontoLocky;
     }
 
+    /**
+     * devolve identificador do registo
+     *
+     * @return identificador do registo
+     */
     public Long getId() { return id; }
+    /**
+     * devolve codigo cacifo
+     *
+     * @return codigo cacifo
+     */
     public String getCodigoCacifo() { return codigoCacifo; }
+    /**
+     * devolve estado
+     *
+     * @return estado
+     */
     public EstadoLocky getEstado() { return estado; }
+    /**
+     * devolve ponto locky
+     *
+     * @return ponto locky
+     */
     public PontoLocky getPontoLocky() { return pontoLocky; }
+    /**
+     * define ponto locky
+     *
+     * @param pontoLocky ponto locky
+     */
     public void setPontoLocky(PontoLocky pontoLocky) { this.pontoLocky = pontoLocky; }
+    /**
+     * devolve reclamacao reservada
+     *
+     * @return reclamacao reservada
+     */
     public Reclamacao getReclamacaoReservada() { return reclamacaoReservada; }
+    /**
+     * devolve objeto
+     *
+     * @return objeto
+     */
     public Objeto getObjeto() { return objeto; }
+    /**
+     * indica se porta aberta
+     *
+     * @return verdadeiro quando a condicao se verifica
+     */
     public boolean isPortaAberta() { return portaAberta; }
+    /**
+     * devolve tentativas falhadas
+     *
+     * @return tentativas falhadas
+     */
     public int getTentativasFalhadas() { return tentativasFalhadas; }
+    /**
+     * devolve prazo levantamento
+     *
+     * @return prazo levantamento
+     */
     public LocalDateTime getPrazoLevantamento() { return prazoLevantamento; }
     
+    /**
+     * definir prazo levantamento
+     *
+     * @param prazoLevantamento prazo levantamento
+     */
     public void definirPrazoLevantamento(LocalDateTime prazoLevantamento) {
         this.prazoLevantamento = prazoLevantamento;
     }
 
-    /** Um cacifo reservado também é considerado indisponível. */
+    /** Um cacifo reservado também é considerado indisponível.
+     * @return verdadeiro quando a condicao se verifica
+     */
     public boolean estaLivre() {
         return estado == EstadoLocky.LIVRE;
     }
 
-    /** Reserva o cacifo para uma reclamação aprovada. */
+    /** Reserva o cacifo para uma reclamação aprovada.
+     * @param reclamacao reclamacao
+     * @return verdadeiro quando a condicao se verifica
+     */
     public boolean reservar(Reclamacao reclamacao) {
         if (reclamacao == null || reclamacao.getObjeto() == null) {
             throw new IllegalArgumentException("Reclamação inválida.");
@@ -106,7 +178,9 @@ public class Locky {
         return true;
     }
 
-    /** Cancela uma reserva antes de depositar o objeto. */
+    /** Cancela uma reserva antes de depositar o objeto.
+     * @return verdadeiro quando a condicao se verifica
+     */
     public boolean cancelarReserva() {
         if (estado != EstadoLocky.RESERVADO) return false;
         reclamacaoReservada = null;
@@ -118,7 +192,10 @@ public class Locky {
         return true;
     }
 
-    /** O funcionário confirma que depositou o objeto da reclamação. */
+    /** O funcionário confirma que depositou o objeto da reclamação.
+     * @param objetoParaDepositar objeto para depositar
+     * @return verdadeiro quando a condicao se verifica
+     */
     public boolean depositar(Objeto objetoParaDepositar) {
         if (objetoParaDepositar == null) {
             throw new IllegalArgumentException("Objeto inválido.");
@@ -145,7 +222,9 @@ public class Locky {
         return String.format("%08d", RANDOM.nextInt(100_000_000));
     }
 
-    /** Gera o código uma só vez depois de confirmado o depósito. */
+    /** Gera o código uma só vez depois de confirmado o depósito.
+     * @return resultado da operacao em string
+     */
     public String emitirCodigoAcesso() {
         if (estado != EstadoLocky.OCUPADO || objeto == null) {
             throw new IllegalStateException("O objeto ainda não foi depositado.");
@@ -161,6 +240,8 @@ public class Locky {
      * Simula a abertura: código certo -> true.
      * Um código errado incrementa o contador (até cinco tentativas).
      * Após uma abertura, o código é invalidado.
+     * @param codigo codigo de acesso ao cacifo
+     * @return verdadeiro quando a condicao se verifica
      */
     public boolean abrirComCodigo(String codigo) {
         if (codigo == null) throw new IllegalArgumentException("Código inválido.");
@@ -181,7 +262,9 @@ public class Locky {
         return true;
     }
 
-    /** Após verificação presencial, o administrador repõe as tentativas. */
+    /** Após verificação presencial, o administrador repõe as tentativas.
+     * @return verdadeiro quando a condicao se verifica
+     */
     public boolean desbloquearTentativas() {
         if (estado != EstadoLocky.OCUPADO || portaAberta || codigoAcesso == null
                 || tentativasFalhadas < MAX_TENTATIVAS) return false;
@@ -191,6 +274,7 @@ public class Locky {
 
     /**
      * Confirma a recolha autorizada e liberta o cacifo.
+     * @return resultado da operacao em objeto
      */
     public Objeto libertarAposConfirmacao() {
         if (estado != EstadoLocky.OCUPADO || !portaAberta || objeto == null) {
@@ -207,6 +291,12 @@ public class Locky {
         return retirado;
     }
     
+    /**
+     * libertar por prazo expirado
+     *
+     * @param agora instante usado para avaliar o prazo
+     * @return resultado da operacao em objeto
+     */
     public Objeto libertarPorPrazoExpirado(LocalDateTime agora) {
         if (estado != EstadoLocky.OCUPADO || objeto == null || portaAberta
                 || prazoLevantamento == null || agora.isBefore(prazoLevantamento)) {

@@ -3,8 +3,23 @@ package com.upt.lp.perdidosachados.mapper;
 import com.upt.lp.perdidosachados.dto.AgendamentoDTO;
 import com.upt.lp.perdidosachados.entity.Agendamento;
 
+/**
+ * conversao entre entidades e dados da api para agendamento
+ */
 public class AgendamentoMapper {
 
+    /**
+     * cria o conversor sem dados iniciais
+     */
+    public AgendamentoMapper() {
+    }
+
+    /**
+     * converte a entidade para os dados da api
+     *
+     * @param agendamento agendamento
+     * @return resultado da operacao em agendamento dto
+     */
     public static AgendamentoDTO toDTO(Agendamento agendamento) {
         if (agendamento == null) {
             return null;

@@ -30,8 +30,18 @@ public class PontoLocky {
     @OrderBy("codigoCacifo ASC")
     private List<Locky> cacifos = new ArrayList<>();
 
+    /**
+     * cria ponto locky
+     */
     public PontoLocky() { }
 
+    /**
+     * cria ponto locky
+     *
+     * @param nome nome
+     * @param descricao descricao
+     * @param local local
+     */
     public PontoLocky(String nome, String descricao, Local local) {
         if (nome == null || nome.isBlank() || local == null) {
             throw new IllegalArgumentException("Nome e local sao obrigatorios.");
@@ -41,14 +51,46 @@ public class PontoLocky {
         this.local = local;
     }
 
+    /**
+     * devolve identificador do registo
+     *
+     * @return identificador do registo
+     */
     public Long getId() { return id; }
+    /**
+     * devolve nome
+     *
+     * @return nome
+     */
     public String getNome() { return nome; }
+    /**
+     * devolve descricao
+     *
+     * @return descricao
+     */
     public String getDescricao() { return descricao; }
+    /**
+     * devolve local
+     *
+     * @return local
+     */
     public Local getLocal() { return local; }
+    /**
+     * define local
+     *
+     * @param local local
+     */
     public void setLocal(Local local) { this.local = local; }
+    /**
+     * devolve cacifos
+     *
+     * @return lista dos registos que correspondem a operacao
+     */
     public List<Locky> getCacifos() { return cacifos; }
 
-    /** Mantem os dois lados da relacao sincronizados. */
+    /** Mantem os dois lados da relacao sincronizados.
+     * @param cacifo cacifo
+     */
     public void addCacifo(Locky cacifo) {
         if (cacifo == null || cacifo.getCodigoCacifo() == null) {
             throw new IllegalArgumentException("Cacifo invalido.");
@@ -62,7 +104,9 @@ public class PontoLocky {
         cacifo.setPontoLocky(this);
     }
 
-    /** Devolve o primeiro cacifo LIVRE ou null, sem o reservar. */
+    /** Devolve o primeiro cacifo LIVRE ou null, sem o reservar.
+     * @return resultado da operacao em locky
+     */
     public Locky primeiroCacifoDisponivel() {
         for (Locky cacifo : cacifos) {
             if (cacifo.estaLivre()) {

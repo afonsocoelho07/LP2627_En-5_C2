@@ -108,9 +108,27 @@ public interface ObjetoRepository extends JpaRepository<Objeto, Long> {
         Long utilizadorId, List<String> estados
     );
 
+    /**
+     * procura registos por identificador de utilizador
+     *
+     * @param utilizadorId identificador de utilizador
+     * @return lista dos registos que correspondem a operacao
+     */
     List<Objeto> findByUtilizadorId(Long utilizadorId);
+    /**
+     * procura registos por objeto associado id in
+     *
+     * @param ids identificadores dos registos
+     * @return lista dos registos que correspondem a operacao
+     */
     List<Objeto> findByObjetoAssociadoIdIn(Collection<Long> ids);
 
+    /**
+     * procurar para levantamento
+     *
+     * @param id identificador do registo
+     * @return registo encontrado ou resultado vazio
+     */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select o from Objeto o where o.id = :id")
     Optional<Objeto> procurarParaLevantamento(@Param("id") Long id);

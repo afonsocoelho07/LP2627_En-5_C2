@@ -5,9 +5,24 @@ import org.springframework.stereotype.Component;
 import com.upt.lp.perdidosachados.dto.ReclamacaoDTO;
 import com.upt.lp.perdidosachados.entity.Reclamacao;
 
+/**
+ * conversao entre entidades e dados da api para reclamacao
+ */
 @Component
 public class ReclamacaoMapper {
 
+    /**
+     * cria o conversor sem dados iniciais
+     */
+    public ReclamacaoMapper() {
+    }
+
+    /**
+     * converte a entidade para os dados da api
+     *
+     * @param reclamacao reclamacao
+     * @return resultado da operacao em reclamacao dto
+     */
     public ReclamacaoDTO toDTO(Reclamacao reclamacao) {
         if (reclamacao == null) {
             return null;
@@ -39,6 +54,12 @@ public class ReclamacaoMapper {
     }
 
     
+    /**
+     * converte os dados da api numa entidade
+     *
+     * @param dto dados recebidos para a operacao
+     * @return resultado da operacao em reclamacao
+     */
     public Reclamacao toEntity(ReclamacaoDTO dto) {
         if (dto == null) {
             return null;

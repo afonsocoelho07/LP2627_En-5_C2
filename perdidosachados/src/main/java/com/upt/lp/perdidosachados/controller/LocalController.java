@@ -30,12 +30,18 @@ public class LocalController {
 
     private final LocalService localService;
 
+    /**
+     * cria local controller
+     *
+     * @param localService servico de local
+     */
     public LocalController(LocalService localService) {
         this.localService = localService;
     }
 
     /**
      * Lista os locais registados.
+     * @return lista dos registos que correspondem a operacao
      */
     @GetMapping
     @Operation(summary = "Listar locais")
@@ -47,6 +53,8 @@ public class LocalController {
 
     /**
      * Cria um local com os dados do pedido.
+     * @param pedido dados enviados no pedido
+     * @return resultado da operacao em local resumo
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -72,6 +80,8 @@ public class LocalController {
     
     /**
      * Lista os cacifos livres de um local e devolve os respetivos identificadores.
+     * @param id identificador do registo
+     * @return lista dos registos que correspondem a operacao
      */
     @GetMapping("/{id}/cacifos-disponiveis")
     @Operation(summary = "Listar cacifos disponíveis")
@@ -85,6 +95,10 @@ public class LocalController {
     
     /**
      * Reserva um cacifo para a reclamação indicada.
+     * @param cacifoId identificador de cacifo
+     * @param localId identificador de local
+     * @param reclamacaoId identificador de reclamacao
+     * @param utilizadorId identificador de utilizador
      */
     @PostMapping("/{localId}/cacifos/{cacifoId}/reserva")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -99,6 +113,8 @@ public class LocalController {
     
     /**
      * Confirma o depósito através de um funcionário do local.
+     * @param cacifoId identificador de cacifo
+     * @param funcionarioId identificador de funcionario
      */
     @PostMapping("/cacifos/{cacifoId}/deposito")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -111,6 +127,8 @@ public class LocalController {
 
     /**
      * Autoriza a abertura mediante um código de levantamento válido e dentro do prazo.
+     * @param cacifoId identificador de cacifo
+     * @param pedido dados enviados no pedido
      */
     @PostMapping("/cacifos/{cacifoId}/abertura")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -125,12 +143,31 @@ public class LocalController {
         }
     }
 
+    /**
+     * representa abrir cacifo pedido
+     *
+     * @param codigo codigo de acesso ao cacifo
+     */
     public record AbrirCacifoPedido(String codigo) {
     }
     
+    /**
+     * representa cacifo resumo
+     *
+     * @param id identificador do registo
+     * @param codigoCacifo codigo cacifo
+     */
     public record CacifoResumo(Long id, String codigoCacifo) {
     }
 
+    /**
+     * representa criar local pedido
+     *
+     * @param nomeEdificio nome edificio
+     * @param descricaoLocal descricao local
+     * @param horaInicio hora inicio
+     * @param horaFim hora fim
+     */
     public record CriarLocalPedido(
             String nomeEdificio,
             String descricaoLocal,
@@ -138,6 +175,15 @@ public class LocalController {
             String horaFim) {
     }
 
+    /**
+     * representa local resumo
+     *
+     * @param id identificador do registo
+     * @param nomeEdificio nome edificio
+     * @param descricaoLocal descricao local
+     * @param horaInicio hora inicio
+     * @param horaFim hora fim
+     */
     public record LocalResumo(
             Long id,
             String nomeEdificio,
@@ -146,6 +192,13 @@ public class LocalController {
             String horaFim) {
     }
 
+    /**
+     * criar ponto locky com cacifos
+     *
+     * @param administradorId identificador de administrador
+     * @param pedido dados enviados no pedido
+     * @return resultado da operacao em ponto resumo
+     */
     @PostMapping("/pontos-locky")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Criar ponto Locky com cacifos")
@@ -155,12 +208,25 @@ public class LocalController {
                 pedido.localId(), pedido.quantidade(), administradorId);
     }
 
+    /**
+     * listar pontos locky
+     *
+     * @return lista dos registos que correspondem a operacao
+     */
     @GetMapping("/pontos-locky")
     @Operation(summary = "Listar pontos Locky")
     public List<PontoResumo> listarPontosLocky() {
         return localService.listarPontosLocky();
     }
 
+    /**
+     * adicionar cacifo a um ponto locky
+     *
+     * @param pontoId identificador de ponto
+     * @param administradorId identificador de administrador
+     * @param pedido dados enviados no pedido
+     * @return resultado da operacao em cacifo detalhe
+     */
     @PostMapping("/pontos-locky/{pontoId}/cacifos")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Adicionar cacifo a um ponto Locky")
@@ -169,6 +235,13 @@ public class LocalController {
         return localService.adicionarCacifoAoPonto(pontoId, pedido.codigoCacifo(), administradorId);
     }
 
+    /**
+     * listar cacifos de um ponto
+     *
+     * @param pontoId identificador de ponto
+     * @param administradorId identificador de administrador
+     * @return lista dos registos que correspondem a operacao
+     */
     @GetMapping("/pontos-locky/{pontoId}/cacifos")
     @Operation(summary = "Listar cacifos de um ponto")
     public List<CacifoDetalhe> listarCacifosPonto(@PathVariable("pontoId") Long pontoId,
@@ -176,18 +249,35 @@ public class LocalController {
         return localService.listarCacifosPonto(pontoId, administradorId);
     }
 
+    /**
+     * listar cacifos reservados do local do funcionario
+     *
+     * @param funcionarioId identificador de funcionario
+     * @return lista dos registos que correspondem a operacao
+     */
     @GetMapping("/cacifos/por-preparar")
     @Operation(summary = "Listar cacifos reservados do local do funcionário")
     public List<CacifoDetalhe> listarLockysPorPreparar(@RequestParam("funcionarioId") Long funcionarioId) {
         return localService.listarLockysPorPreparar(funcionarioId);
     }
 
+    /**
+     * listar locais funcionarios armazens e prateleiras
+     *
+     * @return lista dos registos que correspondem a operacao
+     */
     @GetMapping("/detalhes")
     @Operation(summary = "Listar locais, funcionários, armazéns e prateleiras")
     public List<LocalDetalhe> listarLocaisComDetalhes() {
         return localService.listarLocaisComDetalhes();
     }
 
+    /**
+     * desbloquear cacifo
+     *
+     * @param cacifoId identificador de cacifo
+     * @param administradorId identificador de administrador
+     */
     @PostMapping("/cacifos/{cacifoId}/desbloqueio")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Desbloquear cacifo")
@@ -196,6 +286,12 @@ public class LocalController {
         localService.desbloquearCacifo(cacifoId, administradorId);
     }
 
+    /**
+     * confirmar recolha do objeto
+     *
+     * @param cacifoId identificador de cacifo
+     * @param utilizadorId identificador de utilizador
+     */
     @PostMapping("/cacifos/{cacifoId}/recolha")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Confirmar recolha do objeto")
@@ -204,6 +300,19 @@ public class LocalController {
         localService.confirmarRecolha(cacifoId, utilizadorId);
     }
 
+    /**
+     * representa criar ponto pedido
+     *
+     * @param nome nome
+     * @param descricao descricao
+     * @param localId identificador de local
+     * @param quantidade numero de cacifos a criar
+     */
     public record CriarPontoPedido(String nome, String descricao, Long localId, int quantidade) { }
+    /**
+     * representa criar cacifo pedido
+     *
+     * @param codigoCacifo codigo cacifo
+     */
     public record CriarCacifoPedido(String codigoCacifo) { }
 }

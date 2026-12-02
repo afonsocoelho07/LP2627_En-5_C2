@@ -17,6 +17,9 @@ import com.upt.lp.perdidosachados.repository.ObjetoRepository;
 import com.upt.lp.perdidosachados.repository.ReclamacaoRepository;
 import com.upt.lp.perdidosachados.repository.UtilizadorRepository;
 
+/**
+ * regras de negocio de reclamacao
+ */
 @Service
 public class ReclamacaoService {
 
@@ -25,6 +28,14 @@ public class ReclamacaoService {
     private final ObjetoRepository objetoRepository;
     private final UtilizadorRepository utilizadorRepository;
 
+    /**
+     * cria reclamacao service
+     *
+     * @param reclamacaoRepository repositorio de reclamacao
+     * @param lockyRepository repositorio de locky
+     * @param objetoRepository repositorio de objeto
+     * @param utilizadorRepository repositorio de utilizador
+     */
     public ReclamacaoService(
             ReclamacaoRepository reclamacaoRepository,
             LockyRepository lockyRepository,
@@ -36,14 +47,33 @@ public class ReclamacaoService {
         this.utilizadorRepository = utilizadorRepository;
     }
 
+    /**
+     * listar todas
+     *
+     * @return lista dos registos que correspondem a operacao
+     */
     public List<Reclamacao> listarTodas() {
         return reclamacaoRepository.findAll();
     }
 
+    /**
+     * buscar por id
+     *
+     * @param id identificador do registo
+     * @return registo encontrado ou resultado vazio
+     */
     public Optional<Reclamacao> buscarPorId(Long id) {
         return reclamacaoRepository.findById(id);
     }
 
+    /**
+     * criar reclamacao
+     *
+     * @param reclamacao reclamacao
+     * @param objetoId identificador de objeto
+     * @param utilizadorId identificador de utilizador
+     * @return resultado da operacao em reclamacao
+     */
     @Transactional
     public Reclamacao criarReclamacao(Reclamacao reclamacao, Long objetoId, Long utilizadorId) {
         if (reclamacao == null) {
@@ -79,6 +109,13 @@ public class ReclamacaoService {
         return reclamacaoRepository.save(novaReclamacao);
     }
 
+    /**
+     * atualizar reclamacao
+     *
+     * @param id identificador do registo
+     * @param dadosAtualizados novos dados do registo
+     * @return resultado da operacao em reclamacao
+     */
     @Transactional
     public Reclamacao atualizarReclamacao(Long id, Reclamacao dadosAtualizados) {
         Reclamacao existente = reclamacaoRepository.findById(id)
@@ -116,6 +153,11 @@ public class ReclamacaoService {
         return reclamacaoRepository.save(existente);
     }
 
+    /**
+     * eliminar reclamacao
+     *
+     * @param id identificador do registo
+     */
     @Transactional
     public void eliminarReclamacao(Long id) {
         if (!reclamacaoRepository.existsById(id)) {
@@ -136,12 +178,17 @@ public class ReclamacaoService {
         }
     }
 
-    /** Lista reclamações ativas, de acordo com a C1. */
+    /** Lista reclamações ativas, de acordo com a C1.
+     * @return lista dos registos que correspondem a operacao
+     */
     public List<Reclamacao> listarPendentes() {
         return reclamacaoRepository.findReclamacoesAtivas();
     }
 
-    /** Lista reclamações ativas do edifício do funcionário. */
+    /** Lista reclamações ativas do edifício do funcionário.
+     * @param funcionarioId identificador de funcionario
+     * @return lista dos registos que correspondem a operacao
+     */
     public List<Reclamacao> listarReclamacoesPendentes(Long funcionarioId) {
         Utilizador funcionario = utilizadorRepository.findById(funcionarioId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Funcionário não encontrado"));

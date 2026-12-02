@@ -21,8 +21,17 @@ import com.upt.lp.perdidosachados.repository.AgendamentoRepository;
 import com.upt.lp.perdidosachados.repository.ObjetoRepository;
 import com.upt.lp.perdidosachados.repository.UtilizadorRepository;
 
+/**
+ * regras de negocio de agendamento
+ */
 @Service
 public class AgendamentoService {
+
+    /**
+     * cria o servico de agendamentos
+     */
+    public AgendamentoService() {
+    }
 
     @Autowired
     private AgendamentoRepository agendamentoRepository;
@@ -39,6 +48,10 @@ public class AgendamentoService {
 
     /**
      * Cria um novo agendamento de recolha para um objeto e um utilizador.
+     * @param dataHora data e hora do agendamento
+     * @param objetoId identificador de objeto
+     * @param utilizadorId identificador de utilizador
+     * @return resultado da operacao em agendamento dto
      */
     @Transactional
     public AgendamentoDTO criarAgendamento(Long objetoId, Long utilizadorId, LocalDateTime dataHora) {
@@ -90,6 +103,7 @@ public class AgendamentoService {
 
     /**
      * Lista todos os agendamentos existentes.
+     * @return lista dos registos que correspondem a operacao
      */
     public List<AgendamentoDTO> listarTodos() {
         return agendamentoRepository.findAll()
@@ -100,6 +114,8 @@ public class AgendamentoService {
 
     /**
      * Procura um agendamento pelo seu ID.
+     * @param id identificador do registo
+     * @return resultado da operacao em agendamento dto
      */
     public AgendamentoDTO procurarPorId(Long id) {
         Agendamento agendamento = agendamentoRepository.findById(id)
@@ -109,6 +125,8 @@ public class AgendamentoService {
 
     /**
      * Lista todos os agendamentos de um determinado utilizador.
+     * @param utilizadorId identificador de utilizador
+     * @return lista dos registos que correspondem a operacao
      */
     public List<AgendamentoDTO> listarPorUtilizador(Long utilizadorId) {
         if (!utilizadorRepository.existsById(utilizadorId)) {
@@ -122,6 +140,8 @@ public class AgendamentoService {
 
     /**
      * Obtem o agendamento associado a um objeto especifico.
+     * @param objetoId identificador de objeto
+     * @return resultado da operacao em agendamento dto
      */
     public AgendamentoDTO procurarPorObjeto(Long objetoId) {
         Agendamento agendamento = agendamentoRepository.findByObjetoId(objetoId)
@@ -131,6 +151,9 @@ public class AgendamentoService {
 
     /**
      * Filtra agendamentos num intervalo de datas (funcionalidade da C1).
+     * @param fim fim do intervalo de pesquisa
+     * @param inicio inicio do intervalo de pesquisa
+     * @return lista dos registos que correspondem a operacao
      */
     public List<AgendamentoDTO> listarPorIntervaloDatas(LocalDateTime inicio, LocalDateTime fim) {
         if (inicio == null || fim == null || fim.isBefore(inicio)) {
@@ -144,6 +167,7 @@ public class AgendamentoService {
 
     /**
      * Lista todos os agendamentos futuros a partir do momento atual.
+     * @return lista dos registos que correspondem a operacao
      */
     public List<AgendamentoDTO> listarFuturos() {
         return agendamentoRepository.findByDataHoraAfterOrderByDataHoraAsc(LocalDateTime.now())
@@ -154,6 +178,9 @@ public class AgendamentoService {
 
     /**
      * Reagenda (atualiza a data e hora) de um agendamento existente.
+     * @param id identificador do registo
+     * @param novaDataHora nova data e hora do agendamento
+     * @return resultado da operacao em agendamento dto
      */
     @Transactional
     public AgendamentoDTO reagendar(Long id, LocalDateTime novaDataHora) {
@@ -229,6 +256,7 @@ public class AgendamentoService {
 
     /**
      * cancela um agendamento e repoe o estado de armazenamento
+     * @param id identificador do registo
      */
     @Transactional
     public void cancelarAgendamento(Long id) {
@@ -257,7 +285,9 @@ public class AgendamentoService {
                "Agendado para levantamento.".equalsIgnoreCase(estado);
     }
 
-    /** Processa agendamentos cuja data de recolha passou há mais de um dia. */
+    /** Processa agendamentos cuja data de recolha passou há mais de um dia.
+     * @return numero de registos processados
+     */
     @Transactional
     public int verificarAgendamentosExpirados() {
         List<Agendamento> expirados = agendamentoRepository.findByDataHoraBefore(LocalDateTime.now().minusDays(1));

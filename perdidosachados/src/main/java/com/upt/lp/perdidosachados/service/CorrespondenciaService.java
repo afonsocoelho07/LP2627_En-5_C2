@@ -12,18 +12,33 @@ import com.upt.lp.perdidosachados.entity.Objeto;
 import com.upt.lp.perdidosachados.repository.LocalRepository;
 import com.upt.lp.perdidosachados.repository.ObjetoRepository;
 
+/**
+ * regras de negocio de correspondencia
+ */
 @Service
 public class CorrespondenciaService {
 	
 	private final ObjetoRepository objetoRepository;
 	private final LocalRepository localRepository;
 	
+	/**
+	 * cria correspondencia service
+	 *
+	 * @param objetoRepository repositorio de objeto
+	 * @param localRepository repositorio de local
+	 */
 	public CorrespondenciaService(ObjetoRepository objetoRepository,
 			LocalRepository localRepository) {
 		this.objetoRepository = objetoRepository;
 		this.localRepository = localRepository;
 	}
 	
+	/**
+	 * verificar correspondencia
+	 *
+	 * @param dto dados recebidos para a operacao
+	 * @return lista dos registos que correspondem a operacao
+	 */
 	public List<Objeto> verificarCorrespondencia(CorrespondenciaDTO dto) {
 		
 		if (dto.marca() == null || dto.marca().trim().isEmpty()) {

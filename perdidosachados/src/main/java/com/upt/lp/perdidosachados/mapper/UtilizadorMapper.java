@@ -13,6 +13,12 @@ import com.upt.lp.perdidosachados.entity.Utilizador;
 public class UtilizadorMapper {
 
     /**
+     * cria o conversor sem dados iniciais
+     */
+    public UtilizadorMapper() {
+    }
+
+    /**
      * converte uma entidade utilizador num dto para devolver na resposta da api sem expor a password
      * @param utilizador a entidade vinda da base de dados
      * @return o dto preenchido com os dados seguros do utilizador

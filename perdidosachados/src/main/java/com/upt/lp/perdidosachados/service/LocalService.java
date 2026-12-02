@@ -50,6 +50,19 @@ public class LocalService {
     @Value("${locky.prazo-levantamento-horas}")
     private long prazoLevantamentoHoras;
 
+    /**
+     * cria local service
+     *
+     * @param localRepository repositorio de local
+     * @param pontoLockyRepository repositorio de ponto locky
+     * @param objetoRepository repositorio de objeto
+     * @param agendamentoRepository repositorio de agendamento
+     * @param lockyRepository repositorio de locky
+     * @param reclamacaoRepository repositorio de reclamacao
+     * @param utilizadorRepository repositorio de utilizador
+     * @param eventPublisher event publisher
+     * @param transactionTemplate transaction template
+     */
     public LocalService(
             LocalRepository localRepository,
             PontoLockyRepository pontoLockyRepository,
@@ -270,7 +283,14 @@ public class LocalService {
         return retornados;
     }
 
-    /** ADMIN: cria um ponto e os seus cacifos, como na C1. */
+    /** ADMIN: cria um ponto e os seus cacifos, como na C1.
+     * @param administradorId identificador de administrador
+     * @param descricao descricao
+     * @param localId identificador de local
+     * @param nome nome
+     * @param quantidade numero de cacifos a criar
+     * @return resultado da operacao em ponto resumo
+     */
     @Transactional
     public PontoResumo adicionarPontoLocky(String nome, String descricao, Long localId,
             int quantidade, Long administradorId) {
@@ -290,7 +310,12 @@ public class LocalService {
         return paraPonto(pontoLockyRepository.saveAndFlush(ponto));
     }
 
-    /** ADMIN: acrescenta um cacifo a um ponto existente. */
+    /** ADMIN: acrescenta um cacifo a um ponto existente.
+     * @param administradorId identificador de administrador
+     * @param codigo codigo de acesso ao cacifo
+     * @param pontoId identificador de ponto
+     * @return resultado da operacao em cacifo detalhe
+     */
     @Transactional
     public CacifoDetalhe adicionarCacifoAoPonto(Long pontoId, String codigo, Long administradorId) {
         validarAdministrador(administradorId);
@@ -308,14 +333,20 @@ public class LocalService {
         return paraCacifo(lockyRepository.saveAndFlush(cacifo));
     }
 
-    /** Lista pontos com disponibilidade, sem códigos secretos. */
+    /** Lista pontos com disponibilidade, sem códigos secretos.
+     * @return lista dos registos que correspondem a operacao
+     */
     @Transactional(readOnly = true)
     public List<PontoResumo> listarPontosLocky() {
         return pontoLockyRepository.findAllByOrderByLocal_NomeEdificioAscNomeAsc()
                 .stream().map(this::paraPonto).toList();
     }
 
-    /** ADMIN: lista os cacifos do ponto. */
+    /** ADMIN: lista os cacifos do ponto.
+     * @param administradorId identificador de administrador
+     * @param pontoId identificador de ponto
+     * @return lista dos registos que correspondem a operacao
+     */
     @Transactional(readOnly = true)
     public List<CacifoDetalhe> listarCacifosPonto(Long pontoId, Long administradorId) {
         validarAdministrador(administradorId);
@@ -326,7 +357,10 @@ public class LocalService {
                 .stream().map(this::paraCacifo).toList();
     }
 
-    /** FUNCIONARIO: consulta as reservas do seu edifício. */
+    /** FUNCIONARIO: consulta as reservas do seu edifício.
+     * @param funcionarioId identificador de funcionario
+     * @return lista dos registos que correspondem a operacao
+     */
     @Transactional(readOnly = true)
     public List<CacifoDetalhe> listarLockysPorPreparar(Long funcionarioId) {
         Utilizador funcionario = carregarFuncionario(funcionarioId);
@@ -335,7 +369,12 @@ public class LocalService {
                 .stream().map(this::paraCacifo).toList();
     }
 
-    /** CLIENTE: escolhe a modalidade presencial depois da aprovação. */
+    /** CLIENTE: escolhe a modalidade presencial depois da aprovação.
+     * @param localId identificador de local
+     * @param reclamacaoId identificador de reclamacao
+     * @param utilizadorId identificador de utilizador
+     * @return resultado da operacao em levantamento resumo
+     */
     @Transactional
     public LevantamentoResumo escolherLevantamentoPresencial(Long reclamacaoId,
             Long utilizadorId, Long localId) {
@@ -349,7 +388,12 @@ public class LocalService {
         return paraLevantamento(reclamacao, null);
     }
 
-    /** CLIENTE: escolhe o ponto e recebe o primeiro cacifo livre. */
+    /** CLIENTE: escolhe o ponto e recebe o primeiro cacifo livre.
+     * @param pontoId identificador de ponto
+     * @param reclamacaoId identificador de reclamacao
+     * @param utilizadorId identificador de utilizador
+     * @return resultado da operacao em levantamento resumo
+     */
     @Transactional
     public LevantamentoResumo escolherLevantamentoLocky(Long reclamacaoId,
             Long utilizadorId, Long pontoId) {
@@ -365,7 +409,11 @@ public class LocalService {
         return paraLevantamento(reclamacao, cacifo);
     }
 
-    /** CLIENTE: consulta a modalidade e o estado, sem devolver o código de acesso. */
+    /** CLIENTE: consulta a modalidade e o estado, sem devolver o código de acesso.
+     * @param reclamacaoId identificador de reclamacao
+     * @param utilizadorId identificador de utilizador
+     * @return resultado da operacao em levantamento resumo
+     */
     @Transactional(readOnly = true)
     public LevantamentoResumo consultarMeuLevantamento(Long reclamacaoId, Long utilizadorId) {
         Reclamacao reclamacao = carregarReclamacao(reclamacaoId, utilizadorId, false);
@@ -373,7 +421,9 @@ public class LocalService {
         return paraLevantamento(reclamacao, cacifo);
     }
 
-    /** Consulta locais, funcionários, armazéns, prateleiras e ocupação. */
+    /** Consulta locais, funcionários, armazéns, prateleiras e ocupação.
+     * @return lista dos registos que correspondem a operacao
+     */
     @Transactional(readOnly = true)
     public List<LocalDetalhe> listarLocaisComDetalhes() {
         return localRepository.findAll().stream().map(local -> {
@@ -390,7 +440,10 @@ public class LocalService {
         }).toList();
     }
 
-    /** ADMIN: repõe as tentativas se o prazo ainda for válido. */
+    /** ADMIN: repõe as tentativas se o prazo ainda for válido.
+     * @param administradorId identificador de administrador
+     * @param cacifoId identificador de cacifo
+     */
     @Transactional
     public void desbloquearCacifo(Long cacifoId, Long administradorId) {
         validarAdministrador(administradorId);
@@ -405,7 +458,10 @@ public class LocalService {
         }
     }
 
-    /** Confirma a recolha autorizada e liberta o cacifo. */
+    /** Confirma a recolha autorizada e liberta o cacifo.
+     * @param cacifoId identificador de cacifo
+     * @param utilizadorId identificador de utilizador
+     */
     @Transactional
     public void confirmarRecolha(Long cacifoId, Long utilizadorId) {
         Locky cacifo = lockyRepository.procurarParaReserva(cacifoId)
@@ -567,17 +623,86 @@ public class LocalService {
                 o == null ? null : o.getEstado(), cacifo == null ? null : paraCacifo(cacifo));
     }
 
+    /**
+     * representa ponto resumo
+     *
+     * @param id identificador do registo
+     * @param nome nome
+     * @param descricao descricao
+     * @param localId identificador de local
+     * @param nomeLocal nome local
+     * @param totalCacifos total cacifos
+     * @param cacifosLivres cacifos livres
+     */
     public record PontoResumo(Long id, String nome, String descricao, Long localId,
             String nomeLocal, int totalCacifos, long cacifosLivres) { }
+    /**
+     * representa cacifo detalhe
+     *
+     * @param id identificador do registo
+     * @param codigoCacifo codigo cacifo
+     * @param estado estado
+     * @param pontoId identificador de ponto
+     * @param nomePonto nome ponto
+     * @param reclamacaoId identificador de reclamacao
+     * @param objetoId identificador de objeto
+     * @param prazoLevantamento prazo levantamento
+     * @param portaAberta porta aberta
+     */
     public record CacifoDetalhe(Long id, String codigoCacifo, EstadoLocky estado, Long pontoId,
             String nomePonto, Long reclamacaoId, Long objetoId, LocalDateTime prazoLevantamento,
             boolean portaAberta) { }
+    /**
+     * representa levantamento resumo
+     *
+     * @param reclamacaoId identificador de reclamacao
+     * @param tipoLevantamento tipo levantamento
+     * @param localId identificador de local
+     * @param nomeLocal nome local
+     * @param pontoLockyId identificador de ponto locky
+     * @param nomePonto nome ponto
+     * @param estadoObjeto estado objeto
+     * @param cacifo cacifo
+     */
     public record LevantamentoResumo(Long reclamacaoId, String tipoLevantamento, Long localId,
             String nomeLocal, Long pontoLockyId, String nomePonto, String estadoObjeto,
             CacifoDetalhe cacifo) { }
+    /**
+     * representa prateleira detalhe
+     *
+     * @param id identificador do registo
+     * @param codigoPrateleira codigo prateleira
+     * @param lotacao capacidade da prateleira
+     * @param ocupacao numero de objetos na prateleira
+     */
     public record PrateleiraDetalhe(Long id, String codigoPrateleira, int lotacao, long ocupacao) { }
+    /**
+     * representa armazem detalhe
+     *
+     * @param id identificador do registo
+     * @param nomeArmazem nome armazem
+     * @param prateleiras prateleiras
+     */
     public record ArmazemDetalhe(Long id, String nomeArmazem, List<PrateleiraDetalhe> prateleiras) { }
+    /**
+     * representa funcionario resumo
+     *
+     * @param id identificador do registo
+     * @param nome nome
+     * @param contacto contacto
+     */
     public record FuncionarioResumo(Long id, String nome, int contacto) { }
+    /**
+     * representa local detalhe
+     *
+     * @param id identificador do registo
+     * @param nomeEdificio nome edificio
+     * @param descricaoLocal descricao local
+     * @param horaInicio hora inicio
+     * @param horaFim hora fim
+     * @param funcionarios funcionarios
+     * @param armazens armazens
+     */
     public record LocalDetalhe(Long id, String nomeEdificio, String descricaoLocal, String horaInicio,
             String horaFim, List<FuncionarioResumo> funcionarios, List<ArmazemDetalhe> armazens) { }
 }

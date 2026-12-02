@@ -48,6 +48,10 @@ public class UtilizadorService {
      * @param utilizadorRepository repositorio de utilizadores
      * @param localRepository repositorio de locais
      * @param utilizadorMapper conversor de entidade para dto e vice versa
+     * @param agendamentoRepository repositorio de agendamento
+     * @param lockyRepository repositorio de locky
+     * @param objetoRepository repositorio de objeto
+     * @param reclamacaoRepository repositorio de reclamacao
      */
     public UtilizadorService(UtilizadorRepository utilizadorRepository,
                              ObjetoRepository objetoRepository,
@@ -225,6 +229,8 @@ public class UtilizadorService {
     }
     /**
      * lista os utilizadores com o tipo indicado
+     * @param tipo tipo
+     * @return lista dos registos que correspondem a operacao
      */
     public List<UtilizadorDTO> listarPorTipo(String tipo) {
         return utilizadorRepository.findByTipoUtilizador(tipo)
@@ -233,7 +239,11 @@ public class UtilizadorService {
                 .toList();
     }
 
-    /** Validação de credenciais da aplicação académica (sem sessão ou token). */
+    /** Validação de credenciais da aplicação académica (sem sessão ou token).
+     * @param identificador email ou contacto do utilizador
+     * @param password palavra passe do utilizador
+     * @return resultado da operacao em utilizador dto
+     */
     public UtilizadorDTO fazerLogin(String identificador, String password) {
         if (identificador == null || password == null || identificador.isBlank() || password.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Credenciais obrigatórias");

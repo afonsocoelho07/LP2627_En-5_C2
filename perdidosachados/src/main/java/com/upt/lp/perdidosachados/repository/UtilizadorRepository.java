@@ -47,5 +47,11 @@ public interface UtilizadorRepository extends JpaRepository<Utilizador, Long> {
      */
     List<Utilizador> findByTipoUtilizador(String tipoUtilizador);
 
+    /**
+     * procura registos por identificador de local trabalho
+     *
+     * @param localId identificador de local
+     * @return lista dos registos que correspondem a operacao
+     */
     List<Utilizador> findByLocalTrabalhoId(Long localId);
 }

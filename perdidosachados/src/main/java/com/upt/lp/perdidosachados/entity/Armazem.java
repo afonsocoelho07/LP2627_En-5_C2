@@ -3,6 +3,9 @@ package com.upt.lp.perdidosachados.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * representa armazem
+ */
 @jakarta.persistence.Entity
 @jakarta.persistence.Table(name = "Armazem")
 public class Armazem {
@@ -23,36 +26,79 @@ public class Armazem {
 			jakarta.persistence.CascadeType.ALL)
 	private List <Prateleira> prateleiras = new ArrayList<>();
 	
+	/**
+	 * cria armazem
+	 */
 	public Armazem() {}
 	
+	/**
+	 * cria armazem
+	 *
+	 * @param nomeArmazem nome armazem
+	 */
 	public Armazem(String nomeArmazem) {
 		this.nomeArmazem = nomeArmazem;
 	}
 
+	/**
+	 * devolve nome armazem
+	 *
+	 * @return nome armazem
+	 */
 	public String getNomeArmazem() {
 		return nomeArmazem;
 	}
 
+	/**
+	 * define nome armazem
+	 *
+	 * @param nomeArmazem nome armazem
+	 */
 	public void setNomeArmazem(String nomeArmazem) {
 		this.nomeArmazem = nomeArmazem;
 	}
 
+	/**
+	 * devolve local
+	 *
+	 * @return local
+	 */
 	public Local getLocal() {
 		return local;
 	}
 
+	/**
+	 * define local
+	 *
+	 * @param local local
+	 */
 	public void setLocal(Local local) {
 		this.local = local;
 	}
 	
+	/**
+	 * devolve identificador do registo
+	 *
+	 * @return identificador do registo
+	 */
 	public Long getId() {
 		return id;
 	}
 	
+	/**
+	 * devolve prateleiras
+	 *
+	 * @return lista dos registos que correspondem a operacao
+	 */
 	public List<Prateleira> getPrateleiras() {
 		return prateleiras;
 	}
 	
+	/**
+	 * adiciona prateleira
+	 *
+	 * @param prateleira prateleira
+	 */
 	public void addPrateleira(Prateleira prateleira) {
 		prateleiras.add(prateleira);
 		prateleira.setArmazem(this);

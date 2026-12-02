@@ -13,6 +13,11 @@ public class NotificacaoLocky {
 
     private final JavaMailSender mailSender;
 
+    /**
+     * cria notificacao locky
+     *
+     * @param mailSender mail sender
+     */
     public NotificacaoLocky(JavaMailSender mailSender) {
         this.mailSender = mailSender;
     }
@@ -32,6 +37,12 @@ public class NotificacaoLocky {
         mailSender.send(mensagem);
     }
 
+    /**
+     * representa codigo gerado
+     *
+     * @param email email
+     * @param codigo codigo de acesso ao cacifo
+     */
     public record CodigoGerado(String email, String codigo) {
     }
 }

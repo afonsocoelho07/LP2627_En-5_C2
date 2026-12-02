@@ -21,16 +21,30 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
+/**
+ * pedidos http relativos a correspondencia
+ */
 @RestController
 @RequestMapping("/api/correspondencias")
 public class CorrespondenciaController {
 	
 	private final CorrespondenciaService correspondenciaService;
 	
+	/**
+	 * cria correspondencia controller
+	 *
+	 * @param correspondenciaService servico de correspondencia
+	 */
 	public CorrespondenciaController(CorrespondenciaService correspondenciaService) {
 		this.correspondenciaService = correspondenciaService;
 	}
 	
+	/**
+	 * verificar correspondencia entre objeto perdido e achado
+	 *
+	 * @param dto dados recebidos para a operacao
+	 * @return lista dos registos que correspondem a operacao
+	 */
 	@Operation(
 		    summary = "Verificar correspondência entre objeto perdido e achado",
 		    description = "O utilizador preenche o formulário com marca, cor, tipo e edifício (todos obrigatórios). Devolve os objetos encontrados, em armazém, que coincidem com os dados indicados. Se não houver nenhum, devolve uma lista vazia."

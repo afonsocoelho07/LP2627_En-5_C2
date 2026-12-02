@@ -17,6 +17,9 @@ import com.upt.lp.perdidosachados.repository.LocalRepository;
 import com.upt.lp.perdidosachados.repository.ObjetoRepository;
 import com.upt.lp.perdidosachados.entity.Prateleira;
 
+/**
+ * regras de negocio de armazem
+ */
 @Service
 public class ArmazemService {
 
@@ -24,6 +27,13 @@ public class ArmazemService {
     private final LocalRepository localRepository;
     private final ObjetoRepository objetoRepository;
 
+    /**
+     * cria armazem service
+     *
+     * @param armazemRepository repositorio de armazem
+     * @param localRepository repositorio de local
+     * @param objetoRepository repositorio de objeto
+     */
     public ArmazemService(ArmazemRepository armazemRepository,
                           LocalRepository localRepository,
                           ObjetoRepository objetoRepository) {
@@ -32,6 +42,12 @@ public class ArmazemService {
         this.objetoRepository = objetoRepository;
     }
 
+    /**
+     * criar armazem
+     *
+     * @param dto dados recebidos para a operacao
+     * @return resultado da operacao em armazem
+     */
     public Armazem criarArmazem(ArmazemDTO dto) {
 
         validarDados(dto);
@@ -48,10 +64,21 @@ public class ArmazemService {
         return armazemRepository.save(armazem);
     }
 
+    /**
+     * listar armazens
+     *
+     * @return lista dos registos que correspondem a operacao
+     */
     public List<Armazem> listarArmazens() {
         return armazemRepository.findAll();
     }
 
+    /**
+     * devolve armazem
+     *
+     * @param id identificador do registo
+     * @return armazem
+     */
     public Armazem getArmazem(Long id) {
         return armazemRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -60,6 +87,13 @@ public class ArmazemService {
                 ));
     }
 
+    /**
+     * atualizar armazem
+     *
+     * @param id identificador do registo
+     * @param dto dados recebidos para a operacao
+     * @return resultado da operacao em armazem
+     */
     public Armazem atualizarArmazem(Long id, ArmazemDTO dto) {
 
         validarDados(dto);
@@ -78,6 +112,11 @@ public class ArmazemService {
         return armazemRepository.save(armazem);
     }
 
+    /**
+     * eliminar armazem
+     *
+     * @param id identificador do registo
+     */
     @Transactional
     public void eliminarArmazem(Long id) {
 

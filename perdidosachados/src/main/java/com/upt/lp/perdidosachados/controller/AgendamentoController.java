@@ -17,14 +17,31 @@ import com.upt.lp.perdidosachados.service.AgendamentoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+/**
+ * pedidos http relativos a agendamento
+ */
 @RestController
 @RequestMapping("/api/agendamentos")
 @Tag(name = "Agendamentos", description = "Gestao de agendamentos de recolha de objetos perdidos e achados")
 public class AgendamentoController {
 
+    /**
+     * cria o controlador de agendamentos
+     */
+    public AgendamentoController() {
+    }
+
     @Autowired
     private AgendamentoService agendamentoService;
 
+    /**
+     * criar um novo agendamento
+     *
+     * @param objetoId identificador de objeto
+     * @param utilizadorId identificador de utilizador
+     * @param dataHora data e hora do agendamento
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Criar um novo agendamento", description = "Agenda a recolha de um objeto por um utilizador numa data e hora especifica.")
     @PostMapping
     public ResponseEntity<?> criarAgendamento(
@@ -41,12 +58,23 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * listar todos os agendamentos
+     *
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Listar todos os agendamentos", description = "Devolve a lista completa de agendamentos registados.")
     @GetMapping
     public ResponseEntity<List<AgendamentoDTO>> listarTodos() {
         return ResponseEntity.ok(agendamentoService.listarTodos());
     }
 
+    /**
+     * obter agendamento por id
+     *
+     * @param id identificador do registo
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Obter agendamento por ID", description = "Procura e devolve os detalhes de um agendamento especifico.")
     @GetMapping("/{id}")
     public ResponseEntity<?> procurarPorId(@PathVariable Long id) {
@@ -57,6 +85,12 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * listar agendamentos por utilizador
+     *
+     * @param utilizadorId identificador de utilizador
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Listar agendamentos por utilizador", description = "Devolve todos os agendamentos associados a um utilizador.")
     @GetMapping("/utilizador/{utilizadorId}")
     public ResponseEntity<?> listarPorUtilizador(@PathVariable Long utilizadorId) {
@@ -67,6 +101,12 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * obter agendamento por objeto
+     *
+     * @param objetoId identificador de objeto
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Obter agendamento por objeto", description = "Devolve o agendamento ativo associado a um objeto especifico.")
     @GetMapping("/objeto/{objetoId}")
     public ResponseEntity<?> procurarPorObjeto(@PathVariable Long objetoId) {
@@ -77,6 +117,13 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * filtrar agendamentos por intervalo de datas
+     *
+     * @param inicio inicio do intervalo de pesquisa
+     * @param fim fim do intervalo de pesquisa
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Filtrar agendamentos por intervalo de datas", description = "Devolve os agendamentos marcados entre duas datas/horas.")
     @GetMapping("/intervalo")
     public ResponseEntity<?> listarPorIntervalo(
@@ -89,12 +136,24 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * listar agendamentos futuros
+     *
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Listar agendamentos futuros", description = "Devolve os agendamentos marcados a partir da data e hora atual, ordenados por data.")
     @GetMapping("/futuros")
     public ResponseEntity<List<AgendamentoDTO>> listarFuturos() {
         return ResponseEntity.ok(agendamentoService.listarFuturos());
     }
 
+    /**
+     * reagendar data e hora
+     *
+     * @param id identificador do registo
+     * @param novaDataHora nova data e hora do agendamento
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Reagendar data e hora", description = "Atualiza a data e hora de um agendamento existente.")
     @PutMapping("/{id}")
     public ResponseEntity<?> reagendar(
@@ -110,6 +169,13 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * concluir levantamento do objeto
+     *
+     * @param id identificador do registo
+     * @param funcionarioId identificador de funcionario
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Concluir levantamento do objeto", description = "O funcionario do local confirma o levantamento, marca o objeto como Concluído e liberta a prateleira.")
     @PutMapping("/{id}/concluir")
     public ResponseEntity<?> concluirLevantamento(
@@ -123,6 +189,12 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * cancelar agendamento
+     *
+     * @param id identificador do registo
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(summary = "Cancelar agendamento", description = "Cancela e remove um agendamento, repondo o estado Em Armazém ou Aguardando Armazém.")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> cancelarAgendamento(@PathVariable Long id) {
@@ -134,6 +206,11 @@ public class AgendamentoController {
         }
     }
 
+    /**
+     * processar agendamentos expirados
+     *
+     * @return numero de registos processados
+     */
     @PostMapping("/expirados")
     @Operation(summary = "Processar agendamentos expirados")
     public ResponseEntity<Integer> verificarExpirados() {

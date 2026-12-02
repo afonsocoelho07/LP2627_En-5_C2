@@ -27,16 +27,30 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
+/**
+ * pedidos http relativos a prateleira
+ */
 @RestController
 @RequestMapping("/api/prateleiras")
 public class PrateleiraController {
 
 	private final PrateleiraService prateleiraService;
 	
+	/**
+	 * cria prateleira controller
+	 *
+	 * @param prateleiraService servico de prateleira
+	 */
 	public PrateleiraController(PrateleiraService prateleiraService) {
 		this.prateleiraService = prateleiraService;
 	}
 	
+	/**
+	 * criar uma prateleira
+	 *
+	 * @param dto dados recebidos para a operacao
+	 * @return resposta http com o resultado da operacao
+	 */
 	@Operation(
 			summary = "Criar uma prateleira",
 			description = "Cria uma prateleira num armazém existente. O pedido tem de indicar o código, a lotação (superior a zero) e o id do armazém em armazemId."
@@ -83,6 +97,11 @@ public class PrateleiraController {
 		return ResponseEntity.created(location).body(PrateleiraMapper.toDTO(prateleira));
 	}
 	
+	/**
+	 * listar todas as prateleiras
+	 *
+	 * @return lista dos registos que correspondem a operacao
+	 */
 	@Operation(
 		    summary = "Listar todas as prateleiras",
 		    description = "Devolve todas as prateleiras registadas, com o código, a lotação e o id do armazém a que pertencem."
@@ -111,6 +130,12 @@ public class PrateleiraController {
 		return lista;
 	}
 	
+	/**
+	 * consultar uma prateleira por id
+	 *
+	 * @param id identificador do registo
+	 * @return identificador de by
+	 */
 	@Operation(
 		    summary = "Consultar uma prateleira por id",
 		    description = "Devolve os dados de uma prateleira a partir do seu identificador."
@@ -140,6 +165,13 @@ public class PrateleiraController {
 		return PrateleiraMapper.toDTO(p);
 	}
 	
+    /**
+     * eliminar uma prateleira
+     *
+     * @param id identificador do registo
+     * @param funcionarioId identificador de funcionario
+     * @return resposta http com o resultado da operacao
+     */
     @Operation(
             summary = "Eliminar uma prateleira",
             description = "O funcionário elimina uma prateleira vazia do seu local de trabalho. Se a prateleira tiver objetos associados, a eliminação é recusada."

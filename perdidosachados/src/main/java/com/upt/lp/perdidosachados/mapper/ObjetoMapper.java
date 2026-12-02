@@ -9,6 +9,12 @@ import com.upt.lp.perdidosachados.entity.Objeto;
 public class ObjetoMapper {
 
     /**
+     * cria o conversor sem dados iniciais
+     */
+    public ObjetoMapper() {
+    }
+
+    /**
      * converte uma entidade objeto num dto
      *
      * @param objeto objeto a converter
