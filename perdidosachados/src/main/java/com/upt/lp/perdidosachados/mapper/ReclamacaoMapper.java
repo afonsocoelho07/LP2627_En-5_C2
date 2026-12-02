@@ -1,7 +1,5 @@
 package com.upt.lp.perdidosachados.mapper;
 
-import java.time.LocalDateTime;
-
 import org.springframework.stereotype.Component;
 
 import com.upt.lp.perdidosachados.dto.ReclamacaoDTO;
@@ -30,6 +28,13 @@ public class ReclamacaoMapper {
             dto.setObjetoId(reclamacao.getObjeto().getId());
         }
 
+        dto.setTipoLevantamento(reclamacao.getTipoLevantamento());
+        if (reclamacao.getLocalLevantamento() != null) {
+            dto.setLocalLevantamentoId(reclamacao.getLocalLevantamento().getId());
+        }
+        if (reclamacao.getPontoLockyEscolhido() != null) {
+            dto.setPontoLockyId(reclamacao.getPontoLockyEscolhido().getId());
+        }
         return dto;
     }
 
@@ -39,10 +44,9 @@ public class ReclamacaoMapper {
             return null;
         }
 
-        LocalDateTime data = dto.getDataReclamacao() != null ? dto.getDataReclamacao() : LocalDateTime.now();
-        String estado = (dto.getEstado() != null && !dto.getEstado().isBlank()) ? dto.getEstado() : "PENDENTE";
-
-        Reclamacao reclamacao = new Reclamacao(data, dto.getDetalhes(), estado);
+        // os valores por defeito sao definidos no service ao criar
+        Reclamacao reclamacao = new Reclamacao(
+                dto.getDataReclamacao(), dto.getDetalhes(), dto.getEstado());
         reclamacao.setMotivoRejeicao(dto.getMotivoRejeicao());
         return reclamacao;
     }

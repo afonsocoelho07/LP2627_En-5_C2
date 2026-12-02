@@ -46,4 +46,6 @@ public interface UtilizadorRepository extends JpaRepository<Utilizador, Long> {
      * @return a lista de utilizadores com esse perfil
      */
     List<Utilizador> findByTipoUtilizador(String tipoUtilizador);
+
+    List<Utilizador> findByLocalTrabalhoId(Long localId);
 }

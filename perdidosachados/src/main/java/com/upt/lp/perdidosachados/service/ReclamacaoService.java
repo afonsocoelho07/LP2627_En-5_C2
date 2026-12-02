@@ -1,5 +1,8 @@
 package com.upt.lp.perdidosachados.service;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import com.upt.lp.perdidosachados.repository.LockyRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -18,14 +21,17 @@ import com.upt.lp.perdidosachados.repository.UtilizadorRepository;
 public class ReclamacaoService {
 
     private final ReclamacaoRepository reclamacaoRepository;
+    private final LockyRepository lockyRepository;
     private final ObjetoRepository objetoRepository;
     private final UtilizadorRepository utilizadorRepository;
 
     public ReclamacaoService(
             ReclamacaoRepository reclamacaoRepository,
+            LockyRepository lockyRepository,
             ObjetoRepository objetoRepository,
             UtilizadorRepository utilizadorRepository) {
         this.reclamacaoRepository = reclamacaoRepository;
+        this.lockyRepository = lockyRepository;
         this.objetoRepository = objetoRepository;
         this.utilizadorRepository = utilizadorRepository;
     }
@@ -63,6 +69,8 @@ public class ReclamacaoService {
                 ? reclamacao.getEstado()
                 : "PENDENTE";
 
+        validarMotivoRejeicao(estado, reclamacao.getMotivoRejeicao());
+
         Reclamacao novaReclamacao = new Reclamacao(data, reclamacao.getDetalhes(), estado);
         novaReclamacao.setMotivoRejeicao(reclamacao.getMotivoRejeicao());
         novaReclamacao.setObjeto(reclamacao.getObjeto());
@@ -89,14 +97,23 @@ public class ReclamacaoService {
                 : existente.getEstado();
 
         
-        Reclamacao atualizada = new Reclamacao(novaData, novosDetalhes, novoEstado);
-        atualizada.setObjeto(dadosAtualizados.getObjeto() != null ? dadosAtualizados.getObjeto() : existente.getObjeto());
-        atualizada.setUtilizador(dadosAtualizados.getUtilizador() != null ? dadosAtualizados.getUtilizador() : existente.getUtilizador());
-        atualizada.setMotivoRejeicao(
-                dadosAtualizados.getMotivoRejeicao() != null ? dadosAtualizados.getMotivoRejeicao() : existente.getMotivoRejeicao());
+        String motivo = dadosAtualizados.getMotivoRejeicao() != null
+                ? dadosAtualizados.getMotivoRejeicao() : existente.getMotivoRejeicao();
+        validarMotivoRejeicao(novoEstado, motivo);
 
-        reclamacaoRepository.deleteById(id);
-        return reclamacaoRepository.save(atualizada);
+        // atualiza o registo existente sem alterar o identificador
+        existente.setDataReclamacao(novaData);
+        existente.setDetalhes(novosDetalhes);
+        existente.setEstado(novoEstado);
+        existente.setMotivoRejeicao(motivo);
+        if (dadosAtualizados.getObjeto() != null) {
+            existente.setObjeto(dadosAtualizados.getObjeto());
+        }
+        if (dadosAtualizados.getUtilizador() != null) {
+            existente.setUtilizador(dadosAtualizados.getUtilizador());
+        }
+
+        return reclamacaoRepository.save(existente);
     }
 
     @Transactional
@@ -104,6 +121,35 @@ public class ReclamacaoService {
         if (!reclamacaoRepository.existsById(id)) {
             throw new IllegalArgumentException("Reclamação não encontrada com id: " + id);
         }
+        if (lockyRepository.existsByReclamacaoReservadaId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A reclamação tem um cacifo associado");
+        }
         reclamacaoRepository.deleteById(id);
+    }
+    /**
+     * verifica se uma reclamacao rejeitada tem um motivo
+     */
+    private void validarMotivoRejeicao(String estado, String motivo) {
+        if ("Rejeitada".equalsIgnoreCase(estado) &&
+            (motivo == null || motivo.isBlank())) {
+            throw new IllegalArgumentException("O motivo da rejeição é obrigatório.");
+        }
+    }
+
+    /** Lista reclamações ativas, de acordo com a C1. */
+    public List<Reclamacao> listarPendentes() {
+        return reclamacaoRepository.findReclamacoesAtivas();
+    }
+
+    /** Lista reclamações ativas do edifício do funcionário. */
+    public List<Reclamacao> listarReclamacoesPendentes(Long funcionarioId) {
+        Utilizador funcionario = utilizadorRepository.findById(funcionarioId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Funcionário não encontrado"));
+        if (!"Funcionario".equalsIgnoreCase(funcionario.getTipoUtilizador()) &&
+                !"Funcionário".equalsIgnoreCase(funcionario.getTipoUtilizador())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "O utilizador não é funcionário");
+        }
+        if (funcionario.getLocalTrabalho() == null) return List.of();
+        return reclamacaoRepository.findReclamacoesAtivasPorLocal(funcionario.getLocalTrabalho().getId());
     }
 }

@@ -420,7 +420,8 @@ public class ObjetoService {
         }
 
         // verifica se o processo esta concluido
-        if (!"Concluído".equals(objeto.getEstado())) {
+        if (!"Concluído".equalsIgnoreCase(objeto.getEstado()) &&
+            !"Entregue".equalsIgnoreCase(objeto.getEstado())) {
             throw new ResponseStatusException(
                 HttpStatus.CONFLICT,
                 "Só é possível arquivar processos concluídos"
@@ -774,7 +775,10 @@ public class ObjetoService {
                 "Autorizado para Levantamento",
                 "Agendado para Levantamento",
                 "Agendado para levantamento.",
-                "Concluído"
+                "Agendado",
+                "Em Cacifo",
+                "Concluído",
+                "Entregue"
             )
         );
     }

@@ -50,4 +50,14 @@ public interface LockyRepository extends JpaRepository<Locky, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     List<Locky> findByEstadoAndPrazoLevantamentoLessThanEqual(
             EstadoLocky estado, LocalDateTime limite);
+
+    List<Locky> findByPontoLocky_IdOrderByCodigoCacifoAsc(Long pontoId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    List<Locky> findByPontoLocky_IdAndEstadoOrderByCodigoCacifoAsc(
+            Long pontoId, EstadoLocky estado);
+
+    Optional<Locky> findByReclamacaoReservadaId(Long reclamacaoId);
+    boolean existsByReclamacaoReservadaId(Long reclamacaoId);
+    boolean existsByReclamacaoReservada_Objeto_Id(Long objetoId);
 }

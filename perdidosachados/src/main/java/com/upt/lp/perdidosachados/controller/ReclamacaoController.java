@@ -1,5 +1,9 @@
 package com.upt.lp.perdidosachados.controller;
 
+import org.springframework.web.bind.annotation.RequestParam;
+import com.upt.lp.perdidosachados.service.LocalService;
+import com.upt.lp.perdidosachados.service.LocalService.LevantamentoResumo;
+import io.swagger.v3.oas.annotations.Operation;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -23,11 +27,13 @@ import com.upt.lp.perdidosachados.service.ReclamacaoService;
 public class ReclamacaoController {
 
     private final ReclamacaoService reclamacaoService;
+    private final LocalService localService;
     private final ReclamacaoMapper reclamacaoMapper;
 
-    public ReclamacaoController(ReclamacaoService reclamacaoService, ReclamacaoMapper reclamacaoMapper) {
+    public ReclamacaoController(ReclamacaoService reclamacaoService, ReclamacaoMapper reclamacaoMapper, LocalService localService) {
         this.reclamacaoService = reclamacaoService;
         this.reclamacaoMapper = reclamacaoMapper;
+        this.localService = localService;
     }
 
     @GetMapping
@@ -78,6 +84,38 @@ public class ReclamacaoController {
             return ResponseEntity.notFound().build();
         }
     }
-    
-    
+
+    @GetMapping("/pendentes")
+    @Operation(summary = "Listar reclamações ativas")
+    public List<ReclamacaoDTO> listarPendentes() {
+        return reclamacaoService.listarPendentes().stream().map(reclamacaoMapper::toDTO).toList();
+    }
+
+    @GetMapping("/funcionario/{funcionarioId}")
+    @Operation(summary = "Listar reclamações ativas do local do funcionário")
+    public List<ReclamacaoDTO> listarReclamacoesPendentes(@PathVariable("funcionarioId") Long funcionarioId) {
+        return reclamacaoService.listarReclamacoesPendentes(funcionarioId).stream()
+                .map(reclamacaoMapper::toDTO).toList();
+    }
+
+    @PostMapping("/{id}/levantamento/presencial")
+    @Operation(summary = "Escolher levantamento presencial")
+    public LevantamentoResumo escolherLevantamentoPresencial(@PathVariable("id") Long id,
+            @RequestParam("utilizadorId") Long utilizadorId, @RequestParam("localId") Long localId) {
+        return localService.escolherLevantamentoPresencial(id, utilizadorId, localId);
+    }
+
+    @PostMapping("/{id}/levantamento/locky")
+    @Operation(summary = "Escolher levantamento Locky e reservar um cacifo livre")
+    public LevantamentoResumo escolherLevantamentoLocky(@PathVariable("id") Long id,
+            @RequestParam("utilizadorId") Long utilizadorId, @RequestParam("pontoId") Long pontoId) {
+        return localService.escolherLevantamentoLocky(id, utilizadorId, pontoId);
+    }
+
+    @GetMapping("/{id}/levantamento")
+    @Operation(summary = "Consultar estado do levantamento")
+    public LevantamentoResumo consultarMeuLevantamento(@PathVariable("id") Long id,
+            @RequestParam("utilizadorId") Long utilizadorId) {
+        return localService.consultarMeuLevantamento(id, utilizadorId);
+    }
 }

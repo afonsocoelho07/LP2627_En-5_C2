@@ -9,6 +9,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.upt.lp.perdidosachados.dto.AgendamentoDTO;
 import com.upt.lp.perdidosachados.service.AgendamentoService;
@@ -109,18 +110,20 @@ public class AgendamentoController {
         }
     }
 
-    @Operation(summary = "Concluir levantamento do objeto", description = "Confirma que o utilizador levantou o objeto: marca o objeto como Entregue, liberta a prateleira e conclui o agendamento.")
+    @Operation(summary = "Concluir levantamento do objeto", description = "O funcionario do local confirma o levantamento, marca o objeto como Concluído e liberta a prateleira.")
     @PutMapping("/{id}/concluir")
-    public ResponseEntity<?> concluirLevantamento(@PathVariable Long id) {
+    public ResponseEntity<?> concluirLevantamento(
+            @PathVariable Long id,
+            @RequestParam("funcionarioId") Long funcionarioId) {
         try {
-            String mensagem = agendamentoService.concluirLevantamento(id);
+            String mensagem = agendamentoService.concluirLevantamento(id, funcionarioId);
             return ResponseEntity.ok(Map.of("mensagem", mensagem));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", e.getMessage()));
+        } catch (ResponseStatusException e) {
+            return ResponseEntity.status(e.getStatusCode()).body(Map.of("erro", e.getReason()));
         }
     }
 
-    @Operation(summary = "Cancelar agendamento", description = "Cancela e remove um agendamento, repondo o estado do objeto para Achado.")
+    @Operation(summary = "Cancelar agendamento", description = "Cancela e remove um agendamento, repondo o estado Em Armazém ou Aguardando Armazém.")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> cancelarAgendamento(@PathVariable Long id) {
         try {
@@ -129,5 +132,11 @@ public class AgendamentoController {
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro", e.getMessage()));
         }
+    }
+
+    @PostMapping("/expirados")
+    @Operation(summary = "Processar agendamentos expirados")
+    public ResponseEntity<Integer> verificarExpirados() {
+        return ResponseEntity.ok(agendamentoService.verificarAgendamentosExpirados());
     }
 }

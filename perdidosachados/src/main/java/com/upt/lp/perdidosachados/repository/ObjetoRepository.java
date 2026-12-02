@@ -1,5 +1,9 @@
 package com.upt.lp.perdidosachados.repository;
 
+import java.util.Collection;
+import java.util.Optional;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -103,4 +107,11 @@ public interface ObjetoRepository extends JpaRepository<Objeto, Long> {
     List<Objeto> findByUtilizadorIdAndEstadoIn(
         Long utilizadorId, List<String> estados
     );
+
+    List<Objeto> findByUtilizadorId(Long utilizadorId);
+    List<Objeto> findByObjetoAssociadoIdIn(Collection<Long> ids);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select o from Objeto o where o.id = :id")
+    Optional<Objeto> procurarParaLevantamento(@Param("id") Long id);
 }

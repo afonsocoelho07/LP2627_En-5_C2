@@ -11,6 +11,9 @@ public class ReclamacaoDTO {
     private String motivoRejeicao;
     private Long utilizadorId;
     private Long objetoId;
+    private String tipoLevantamento;
+    private Long localLevantamentoId;
+    private Long pontoLockyId;
 
     public ReclamacaoDTO() {
     }
@@ -71,4 +74,11 @@ public class ReclamacaoDTO {
     public void setObjetoId(Long objetoId) {
         this.objetoId = objetoId;
     }
+
+    public String getTipoLevantamento() { return tipoLevantamento; }
+    public void setTipoLevantamento(String tipoLevantamento) { this.tipoLevantamento = tipoLevantamento; }
+    public Long getLocalLevantamentoId() { return localLevantamentoId; }
+    public void setLocalLevantamentoId(Long localLevantamentoId) { this.localLevantamentoId = localLevantamentoId; }
+    public Long getPontoLockyId() { return pontoLockyId; }
+    public void setPontoLockyId(Long pontoLockyId) { this.pontoLockyId = pontoLockyId; }
 }

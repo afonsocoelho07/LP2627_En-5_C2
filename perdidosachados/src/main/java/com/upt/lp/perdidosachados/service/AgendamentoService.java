@@ -1,11 +1,15 @@
 package com.upt.lp.perdidosachados.service;
 
+import com.upt.lp.perdidosachados.repository.LockyRepository;
+import com.upt.lp.perdidosachados.repository.ReclamacaoRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.upt.lp.perdidosachados.dto.AgendamentoDTO;
@@ -28,6 +32,10 @@ public class AgendamentoService {
 
     @Autowired
     private UtilizadorRepository utilizadorRepository;
+    @Autowired
+    private LockyRepository lockyRepository;
+    @Autowired
+    private ReclamacaoRepository reclamacaoRepository;
 
     /**
      * Cria um novo agendamento de recolha para um objeto e um utilizador.
@@ -41,26 +49,39 @@ public class AgendamentoService {
             throw new IllegalArgumentException("Nao e possivel agendar para uma data/hora no passado.");
         }
 
-        Objeto objeto = objetoRepository.findById(objetoId)
+        Objeto objeto = objetoRepository.procurarParaLevantamento(objetoId)
                 .orElseThrow(() -> new RuntimeException("Objeto nao encontrado com ID: " + objetoId));
 
         Utilizador utilizador = utilizadorRepository.findById(utilizadorId)
                 .orElseThrow(() -> new RuntimeException("Utilizador nao encontrado com ID: " + utilizadorId));
 
-        if (objeto.getEstado() != null && objeto.getEstado().equalsIgnoreCase("Entregue")) {
-            throw new IllegalStateException("Nao e possivel agendar: o objeto ja foi entregue.");
+        if (lockyRepository.existsByReclamacaoReservada_Objeto_Id(objetoId)) {
+            throw new IllegalStateException("Este objeto já tem uma reserva Locky ativa.");
+        }
+        // verifica os estados que permitem o agendamento
+        String estado = objeto.getEstado();
+        if (!"Encontrado".equalsIgnoreCase(estado) &&
+            !"Autorizado para Levantamento".equalsIgnoreCase(estado) &&
+            !"Correspondência Proposta".equalsIgnoreCase(estado)) {
+            throw new IllegalStateException("O estado do objeto nao permite o agendamento.");
         }
 
         if (agendamentoRepository.existsByObjetoId(objetoId)) {
             throw new IllegalStateException("Este objeto ja possui um agendamento ativo.");
         }
 
+        if ("Autorizado para Levantamento".equalsIgnoreCase(estado) &&
+            objeto.getUtilizador() != null && !utilizadorId.equals(objeto.getUtilizador().getId()) &&
+            !reclamacaoRepository.existsByObjetoIdAndUtilizadorIdAndEstadoIgnoreCaseAndTipoLevantamento(
+                    objetoId, utilizadorId, "Aprovada", "PRESENCIAL")) {
+            throw new IllegalStateException("O objeto está autorizado para outro utilizador.");
+        }
         Agendamento agendamento = new Agendamento(dataHora);
         agendamento.setObjeto(objeto);
         agendamento.setUtilizador(utilizador);
 
-        // Atualiza o estado do objeto para Agendado (regra da C1)
-        objeto.setEstado("Agendado");
+        // atualiza o estado do objeto
+        objeto.setEstado("Agendado para Levantamento");
         objetoRepository.save(objeto);
 
         Agendamento guardado = agendamentoRepository.save(agendamento);
@@ -147,8 +168,8 @@ public class AgendamentoService {
                 .orElseThrow(() -> new RuntimeException("Agendamento nao encontrado com ID: " + id));
 
         Objeto objeto = agendamento.getObjeto();
-        if (objeto != null && objeto.getEstado() != null && objeto.getEstado().equalsIgnoreCase("Entregue")) {
-            throw new IllegalStateException("Nao e possivel reagendar: o objeto ja foi entregue.");
+        if (objeto == null || !estaAgendado(objeto.getEstado())) {
+            throw new IllegalStateException("O estado do objeto nao permite o reagendamento.");
         }
 
         agendamento.setDataHora(novaDataHora);
@@ -157,27 +178,57 @@ public class AgendamentoService {
     }
 
     /**
-     * Conclui o levantamento do objeto agendado:
-     * marca o objeto como Entregue, liberta a prateleira e encerra o agendamento.
+     * conclui o levantamento do objeto agendado
+     * @param id identificador do agendamento
+     * @param funcionarioId identificador do funcionario
+     * @return mensagem de confirmacao
      */
     @Transactional
-    public String concluirLevantamento(Long id) {
+    public String concluirLevantamento(Long id, Long funcionarioId) {
         Agendamento agendamento = agendamentoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Agendamento nao encontrado com ID: " + id));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Agendamento nao encontrado"));
 
-        Objeto objeto = agendamento.getObjeto();
-        if (objeto != null) {
-            objeto.setEstado("Entregue");
-            objeto.setPrateleira(null); // Liberta espaco na prateleira (regra C1)
-            objetoRepository.save(objeto);
+        Utilizador funcionario = utilizadorRepository.findById(funcionarioId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Funcionario nao encontrado"));
+
+        // verifica se o utilizador e funcionario
+        if (!"Funcionario".equalsIgnoreCase(funcionario.getTipoUtilizador()) &&
+            !"Funcionário".equalsIgnoreCase(funcionario.getTipoUtilizador())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "O utilizador nao e um funcionario");
         }
 
+        Objeto objeto = agendamento.getObjeto();
+        if (objeto == null || !estaAgendado(objeto.getEstado())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "O objeto nao tem um estado de agendamento valido");
+        }
+
+        // verifica o local de trabalho do funcionario
+        if (funcionario.getLocalTrabalho() == null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Funcionario sem local de trabalho");
+        }
+
+        if (objeto.getLocalRecolha() == null ||
+            !funcionario.getLocalTrabalho().getId().equals(objeto.getLocalRecolha().getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "O objeto pertence a outro local");
+        }
+
+        // conclui o levantamento e liberta a prateleira
+        objeto.setEstado("Concluído");
+        objeto.setPrateleira(null);
+        objetoRepository.save(objeto);
         agendamentoRepository.delete(agendamento);
-        return "Levantamento concluido com sucesso. Objeto marcado como Entregue.";
+
+        return "Levantamento concluido com sucesso. Objeto marcado como Concluído.";
     }
 
     /**
-     * Cancela um agendamento existente e repoem o estado do objeto para Achado.
+     * cancela um agendamento e repoe o estado de armazenamento
      */
     @Transactional
     public void cancelarAgendamento(Long id) {
@@ -185,11 +236,41 @@ public class AgendamentoService {
                 .orElseThrow(() -> new RuntimeException("Agendamento nao encontrado com ID: " + id));
 
         Objeto objeto = agendamento.getObjeto();
-        if (objeto != null && objeto.getEstado() != null && objeto.getEstado().equalsIgnoreCase("Agendado")) {
-            objeto.setEstado("Achado");
+        if (objeto != null && estaAgendado(objeto.getEstado())) {
+            // verifica se o objeto tem prateleira atribuida
+            if (objeto.getPrateleira() != null) {
+                objeto.setEstado("Em Armazém");
+            } else {
+                objeto.setEstado("Aguardando Armazém");
+            }
             objetoRepository.save(objeto);
         }
 
         agendamentoRepository.delete(agendamento);
+    }
+    /**
+     * verifica os estados atuais e anteriores dos objetos agendados
+     */
+    private boolean estaAgendado(String estado) {
+        return "Agendado".equalsIgnoreCase(estado) ||
+               "Agendado para Levantamento".equalsIgnoreCase(estado) ||
+               "Agendado para levantamento.".equalsIgnoreCase(estado);
+    }
+
+    /** Processa agendamentos cuja data de recolha passou há mais de um dia. */
+    @Transactional
+    public int verificarAgendamentosExpirados() {
+        List<Agendamento> expirados = agendamentoRepository.findByDataHoraBefore(LocalDateTime.now().minusDays(1));
+        int total = 0;
+        for (Agendamento agendamento : expirados) {
+            Objeto objeto = agendamento.getObjeto();
+            if (objeto != null && estaAgendado(objeto.getEstado())) {
+                objeto.setEstado(objeto.getPrateleira() == null ? "Aguardando Armazém" : "Em Armazém");
+                objetoRepository.save(objeto);
+                agendamentoRepository.delete(agendamento);
+                total++;
+            }
+        }
+        return total;
     }
 }

@@ -10,6 +10,7 @@ public class PerdidosachadosApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(PerdidosachadosApplication.class, args);
+
 	}
 
 }

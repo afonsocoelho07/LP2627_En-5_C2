@@ -112,10 +112,27 @@ public class UtilizadorController {
     @Operation(summary = "Eliminar utilizador", description = "Remove permanentemente um utilizador pelo seu identificador")
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Utilizador removido com sucesso"),
+        @ApiResponse(responseCode = "403", description = "Nao e permitido eliminar administradores"),
         @ApiResponse(responseCode = "404", description = "Utilizador nao encontrado")
     })
     public ResponseEntity<Void> remover(@PathVariable Long id) {
         utilizadorService.remover(id);
         return ResponseEntity.noContent().build();
     }
+    /**
+     * devolve os utilizadores com o tipo indicado
+     */
+    @GetMapping("/tipo/{tipo}")
+    @Operation(summary = "Listar utilizadores por tipo")
+    @ApiResponse(responseCode = "200", description = "Lista de utilizadores devolvida com sucesso")
+    public ResponseEntity<List<UtilizadorDTO>> listarPorTipo(@PathVariable("tipo") String tipo) {
+        return ResponseEntity.ok(utilizadorService.listarPorTipo(tipo));
+    }
+
+    @PostMapping("/login")
+    @Operation(summary = "Login por email ou contacto")
+    public ResponseEntity<UtilizadorDTO> fazerLogin(@RequestBody LoginPedido pedido) {
+        return ResponseEntity.ok(utilizadorService.fazerLogin(pedido.identificador(), pedido.password()));
+    }
+    public record LoginPedido(String identificador, String password) { }
 }

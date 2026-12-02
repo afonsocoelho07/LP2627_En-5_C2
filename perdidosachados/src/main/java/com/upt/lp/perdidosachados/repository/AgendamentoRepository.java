@@ -25,4 +25,6 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
 
     // Listar agendamentos futuros a partir de uma data/hora
     List<Agendamento> findByDataHoraAfterOrderByDataHoraAsc(LocalDateTime dataHora);
+
+    List<Agendamento> findByDataHoraBefore(LocalDateTime dataHora);
 }

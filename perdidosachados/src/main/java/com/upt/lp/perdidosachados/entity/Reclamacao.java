@@ -53,6 +53,18 @@ public class Reclamacao {
     @JoinColumn(name = "objeto_id")
     private Objeto objeto;
 
+    // Preferencia escolhida pelo cliente depois da aprovacao.
+    @Column(name = "tipo_levantamento", length = 15)
+    private String tipoLevantamento;
+
+    @ManyToOne
+    @JoinColumn(name = "local_levantamento_id")
+    private Local localLevantamento;
+
+    @ManyToOne
+    @JoinColumn(name = "ponto_locky_id")
+    private PontoLocky pontoLockyEscolhido;
+
     /**
      * construtor vazio para o banco de dados conseguir trabalhar
      */
@@ -169,5 +181,36 @@ public class Reclamacao {
     public String toString() {
         return "Reclamação ID: " + id + " | Estado: " + estado + " | Objeto ID: " + (objeto != null ? objeto.getId() : "N/A") + 
                " | Reclamante: " + (utilizador != null ? utilizador.getNomeUtilizador() : "N/A");
+    }
+    /**
+     * altera a data da reclamacao
+     */
+    public void setDataReclamacao(LocalDateTime dataReclamacao) {
+        this.dataReclamacao = dataReclamacao;
+    }
+
+    /**
+     * altera os detalhes da reclamacao
+     */
+    public void setDetalhes(String detalhes) {
+        this.detalhes = detalhes;
+    }
+
+    public String getTipoLevantamento() { return tipoLevantamento; }
+    public Local getLocalLevantamento() { return localLevantamento; }
+    public PontoLocky getPontoLockyEscolhido() { return pontoLockyEscolhido; }
+
+    public void escolherPresencial(Local local) {
+        if (local == null) throw new IllegalArgumentException("Local obrigatorio.");
+        tipoLevantamento = "PRESENCIAL";
+        localLevantamento = local;
+        pontoLockyEscolhido = null;
+    }
+
+    public void escolherLocky(PontoLocky ponto) {
+        if (ponto == null) throw new IllegalArgumentException("Ponto Locky obrigatorio.");
+        tipoLevantamento = "LOCKY";
+        pontoLockyEscolhido = ponto;
+        localLevantamento = ponto.getLocal();
     }
 }

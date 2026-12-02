@@ -1,5 +1,9 @@
 package com.upt.lp.perdidosachados.controller;
 
+import com.upt.lp.perdidosachados.service.LocalService.PontoResumo;
+import com.upt.lp.perdidosachados.service.LocalService.CacifoDetalhe;
+import com.upt.lp.perdidosachados.service.LocalService.LocalDetalhe;
+import io.swagger.v3.oas.annotations.Operation;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -34,6 +38,7 @@ public class LocalController {
      * Lista os locais registados.
      */
     @GetMapping
+    @Operation(summary = "Listar locais")
     public List<LocalResumo> listarLocais() {
         return localService.listarLocais().stream()
                 .map(this::paraResumo)
@@ -45,6 +50,7 @@ public class LocalController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Criar local")
     public LocalResumo criarLocal(@RequestBody CriarLocalPedido pedido) {
         Local local = localService.criarLocal(
                 pedido.nomeEdificio(),
@@ -68,6 +74,7 @@ public class LocalController {
      * Lista os cacifos livres de um local e devolve os respetivos identificadores.
      */
     @GetMapping("/{id}/cacifos-disponiveis")
+    @Operation(summary = "Listar cacifos disponíveis")
     public List<CacifoResumo> listarCacifosDisponiveis(@PathVariable("id") Long id) {
         return localService.listarCacifosDisponiveis(id).stream()
                 .map(cacifo -> new CacifoResumo(
@@ -81,6 +88,7 @@ public class LocalController {
      */
     @PostMapping("/{localId}/cacifos/{cacifoId}/reserva")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Reservar cacifo específico")
     public void reservarCacifo(
             @PathVariable("localId") Long localId,
             @PathVariable("cacifoId") Long cacifoId,
@@ -94,6 +102,7 @@ public class LocalController {
      */
     @PostMapping("/cacifos/{cacifoId}/deposito")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Confirmar depósito e enviar código por email")
     public void confirmarDeposito(
             @PathVariable("cacifoId") Long cacifoId,
             @RequestParam("funcionarioId") Long funcionarioId) {
@@ -105,6 +114,7 @@ public class LocalController {
      */
     @PostMapping("/cacifos/{cacifoId}/abertura")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Abrir cacifo com código")
     public void abrirCacifo(
             @PathVariable("cacifoId") Long cacifoId,
             @RequestBody AbrirCacifoPedido pedido) {
@@ -135,4 +145,65 @@ public class LocalController {
             String horaInicio,
             String horaFim) {
     }
+
+    @PostMapping("/pontos-locky")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Criar ponto Locky com cacifos")
+    public PontoResumo adicionarPontoLocky(@RequestParam("administradorId") Long administradorId,
+            @RequestBody CriarPontoPedido pedido) {
+        return localService.adicionarPontoLocky(pedido.nome(), pedido.descricao(),
+                pedido.localId(), pedido.quantidade(), administradorId);
+    }
+
+    @GetMapping("/pontos-locky")
+    @Operation(summary = "Listar pontos Locky")
+    public List<PontoResumo> listarPontosLocky() {
+        return localService.listarPontosLocky();
+    }
+
+    @PostMapping("/pontos-locky/{pontoId}/cacifos")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Adicionar cacifo a um ponto Locky")
+    public CacifoDetalhe adicionarCacifoAoPonto(@PathVariable("pontoId") Long pontoId,
+            @RequestParam("administradorId") Long administradorId, @RequestBody CriarCacifoPedido pedido) {
+        return localService.adicionarCacifoAoPonto(pontoId, pedido.codigoCacifo(), administradorId);
+    }
+
+    @GetMapping("/pontos-locky/{pontoId}/cacifos")
+    @Operation(summary = "Listar cacifos de um ponto")
+    public List<CacifoDetalhe> listarCacifosPonto(@PathVariable("pontoId") Long pontoId,
+            @RequestParam("administradorId") Long administradorId) {
+        return localService.listarCacifosPonto(pontoId, administradorId);
+    }
+
+    @GetMapping("/cacifos/por-preparar")
+    @Operation(summary = "Listar cacifos reservados do local do funcionário")
+    public List<CacifoDetalhe> listarLockysPorPreparar(@RequestParam("funcionarioId") Long funcionarioId) {
+        return localService.listarLockysPorPreparar(funcionarioId);
+    }
+
+    @GetMapping("/detalhes")
+    @Operation(summary = "Listar locais, funcionários, armazéns e prateleiras")
+    public List<LocalDetalhe> listarLocaisComDetalhes() {
+        return localService.listarLocaisComDetalhes();
+    }
+
+    @PostMapping("/cacifos/{cacifoId}/desbloqueio")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Desbloquear cacifo")
+    public void desbloquearCacifo(@PathVariable("cacifoId") Long cacifoId,
+            @RequestParam("administradorId") Long administradorId) {
+        localService.desbloquearCacifo(cacifoId, administradorId);
+    }
+
+    @PostMapping("/cacifos/{cacifoId}/recolha")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Confirmar recolha do objeto")
+    public void confirmarRecolha(@PathVariable("cacifoId") Long cacifoId,
+            @RequestParam("utilizadorId") Long utilizadorId) {
+        localService.confirmarRecolha(cacifoId, utilizadorId);
+    }
+
+    public record CriarPontoPedido(String nome, String descricao, Long localId, int quantidade) { }
+    public record CriarCacifoPedido(String codigoCacifo) { }
 }

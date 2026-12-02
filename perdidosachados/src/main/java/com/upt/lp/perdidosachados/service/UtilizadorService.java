@@ -1,5 +1,15 @@
 package com.upt.lp.perdidosachados.service;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+import com.upt.lp.perdidosachados.entity.Objeto;
+import com.upt.lp.perdidosachados.entity.Agendamento;
+import com.upt.lp.perdidosachados.entity.Reclamacao;
+import com.upt.lp.perdidosachados.entity.Locky;
+import com.upt.lp.perdidosachados.repository.ObjetoRepository;
+import com.upt.lp.perdidosachados.repository.AgendamentoRepository;
+import com.upt.lp.perdidosachados.repository.ReclamacaoRepository;
+import com.upt.lp.perdidosachados.repository.LockyRepository;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -22,6 +32,10 @@ public class UtilizadorService {
 
     /** repositorio de utilizadores para acesso a base de dados */
     private final UtilizadorRepository utilizadorRepository;
+    private final ObjetoRepository objetoRepository;
+    private final AgendamentoRepository agendamentoRepository;
+    private final ReclamacaoRepository reclamacaoRepository;
+    private final LockyRepository lockyRepository;
 
     /** repositorio de locais para validar e associar o local de trabalho */
     private final LocalRepository localRepository;
@@ -36,9 +50,17 @@ public class UtilizadorService {
      * @param utilizadorMapper conversor de entidade para dto e vice versa
      */
     public UtilizadorService(UtilizadorRepository utilizadorRepository,
+                             ObjetoRepository objetoRepository,
+                             AgendamentoRepository agendamentoRepository,
+                             ReclamacaoRepository reclamacaoRepository,
+                             LockyRepository lockyRepository,
                              LocalRepository localRepository,
                              UtilizadorMapper utilizadorMapper) {
         this.utilizadorRepository = utilizadorRepository;
+        this.objetoRepository = objetoRepository;
+        this.agendamentoRepository = agendamentoRepository;
+        this.reclamacaoRepository = reclamacaoRepository;
+        this.lockyRepository = lockyRepository;
         this.localRepository = localRepository;
         this.utilizadorMapper = utilizadorMapper;
     }
@@ -118,7 +140,63 @@ public class UtilizadorService {
     @Transactional
     public void remover(Long id) {
         Utilizador utilizador = buscarEntidadePorId(id);
+        if ("Admin".equalsIgnoreCase(utilizador.getTipoUtilizador()) ||
+                "Administrador".equalsIgnoreCase(utilizador.getTipoUtilizador())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Não é permitido eliminar administradores");
+        }
+        List<Objeto> objetos = objetoRepository.findByUtilizadorId(id);
+        Set<Long> objetoIds = new LinkedHashSet<>();
+        Set<Agendamento> agendamentos = new LinkedHashSet<>(agendamentoRepository.findByUtilizadorId(id));
+        Set<Reclamacao> reclamacoes = new LinkedHashSet<>(reclamacaoRepository.findByUtilizadorId(id));
+        for (Objeto objeto : objetos) {
+            objetoIds.add(objeto.getId());
+            agendamentoRepository.findByObjetoId(objeto.getId()).ifPresent(agendamentos::add);
+            reclamacoes.addAll(reclamacaoRepository.findByObjetoId(objeto.getId()));
+        }
+        Set<Long> reclamacaoIds = new LinkedHashSet<>();
+        for (Reclamacao r : reclamacoes) reclamacaoIds.add(r.getId());
+
+        // Um objeto ainda dentro de um cacifo não deve desaparecer da base de dados.
+        for (Locky cacifo : lockyRepository.findAll()) {
+            Reclamacao r = cacifo.getReclamacaoReservada();
+            Objeto o = cacifo.getObjeto();
+            boolean associado = (r != null && reclamacaoIds.contains(r.getId())) ||
+                    (o != null && objetoIds.contains(o.getId()));
+            if (!associado) continue;
+            Locky bloqueado = lockyRepository.procurarParaReserva(cacifo.getId()).orElseThrow();
+            if (bloqueado.getEstado() == Locky.EstadoLocky.OCUPADO) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "Conclua ou devolva o objeto do cacifo antes de eliminar a conta");
+            }
+            bloqueado.cancelarReserva();
+        }
+        lockyRepository.flush();
+
+        // Remove os agendamentos e restaura os objetos que vão permanecer no sistema.
+        for (Agendamento agendamento : agendamentos) {
+            Objeto objeto = agendamento.getObjeto();
+            if (objeto != null && !objetoIds.contains(objeto.getId()) &&
+                    ("Agendado".equalsIgnoreCase(objeto.getEstado()) ||
+                     "Agendado para Levantamento".equalsIgnoreCase(objeto.getEstado()) ||
+                     "Agendado para levantamento.".equalsIgnoreCase(objeto.getEstado()))) {
+                objeto.setEstado(objeto.getPrateleira() == null ? "Aguardando Armazém" : "Em Armazém");
+            }
+        }
+        agendamentoRepository.deleteAll(agendamentos);
+        agendamentoRepository.flush();
+        reclamacaoRepository.deleteAll(reclamacoes);
+        reclamacaoRepository.flush();
+
+        // Desfaz também ligações vindas de outros objetos antes do cascade de remoção.
+        if (!objetoIds.isEmpty()) {
+            for (Objeto associado : objetoRepository.findByObjetoAssociadoIdIn(objetoIds)) {
+                associado.setObjetoAssociado(null);
+            }
+            for (Objeto objeto : objetos) objeto.setObjetoAssociado(null);
+            objetoRepository.flush();
+        }
         utilizadorRepository.delete(utilizador);
+        utilizadorRepository.flush();
     }
 
     /**
@@ -144,5 +222,35 @@ public class UtilizadorService {
         return localRepository.findById(localTrabalhoId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Local de trabalho nao encontrado com o id " + localTrabalhoId));
+    }
+    /**
+     * lista os utilizadores com o tipo indicado
+     */
+    public List<UtilizadorDTO> listarPorTipo(String tipo) {
+        return utilizadorRepository.findByTipoUtilizador(tipo)
+                .stream()
+                .map(utilizadorMapper::toDTO)
+                .toList();
+    }
+
+    /** Validação de credenciais da aplicação académica (sem sessão ou token). */
+    public UtilizadorDTO fazerLogin(String identificador, String password) {
+        if (identificador == null || password == null || identificador.isBlank() || password.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Credenciais obrigatórias");
+        }
+        Utilizador utilizador;
+        if (identificador.contains("@")) {
+            utilizador = utilizadorRepository.findByEmail(identificador).orElse(null);
+        } else {
+            try {
+                utilizador = utilizadorRepository.findByContacto(Integer.parseInt(identificador)).orElse(null);
+            } catch (NumberFormatException e) {
+                utilizador = null;
+            }
+        }
+        if (utilizador == null || !password.equals(utilizador.getPassword())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciais inválidas");
+        }
+        return utilizadorMapper.toDTO(utilizador);
     }
 }

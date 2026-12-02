@@ -100,6 +100,7 @@ public class Locky {
         reclamacaoReservada = reclamacao;
         estado = EstadoLocky.RESERVADO;
         codigoAcesso = null;
+        prazoLevantamento = null;
         tentativasFalhadas = 0;
         portaAberta = false;
         return true;
@@ -111,6 +112,7 @@ public class Locky {
         reclamacaoReservada = null;
         estado = EstadoLocky.LIVRE;
         codigoAcesso = null;
+        prazoLevantamento = null;
         tentativasFalhadas = 0;
         portaAberta = false;
         return true;
@@ -188,8 +190,7 @@ public class Locky {
     }
 
     /**
-     * A confirmação final de recolha será integrada pelo colega.
-     * Não é chamado por nenhum menu desta versão.
+     * Confirma a recolha autorizada e liberta o cacifo.
      */
     public Objeto libertarAposConfirmacao() {
         if (estado != EstadoLocky.OCUPADO || !portaAberta || objeto == null) {
@@ -201,12 +202,13 @@ public class Locky {
         estado = EstadoLocky.LIVRE;
         portaAberta = false;
         codigoAcesso = null;
+        prazoLevantamento = null;
         tentativasFalhadas = 0;
         return retirado;
     }
     
     public Objeto libertarPorPrazoExpirado(LocalDateTime agora) {
-        if (estado != EstadoLocky.OCUPADO || objeto == null
+        if (estado != EstadoLocky.OCUPADO || objeto == null || portaAberta
                 || prazoLevantamento == null || agora.isBefore(prazoLevantamento)) {
             return null;
         }
