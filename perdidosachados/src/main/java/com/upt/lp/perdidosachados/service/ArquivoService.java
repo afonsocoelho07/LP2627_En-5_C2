@@ -47,7 +47,10 @@ public class ArquivoService {
 						"Utilizador não encontrado"
 				));
 		
-		if (!"Admin".equalsIgnoreCase(utilizador.getTipoUtilizador())) {
+		String tipo = utilizador.getTipoUtilizador() == null
+				? "" : utilizador.getTipoUtilizador().trim();
+		if (!"Admin".equalsIgnoreCase(tipo)
+				&& !"Administrador".equalsIgnoreCase(tipo)) {
 			throw new ResponseStatusException(
 					HttpStatus.FORBIDDEN,
 					"Apenas o administrador pode consultar o histórico"
